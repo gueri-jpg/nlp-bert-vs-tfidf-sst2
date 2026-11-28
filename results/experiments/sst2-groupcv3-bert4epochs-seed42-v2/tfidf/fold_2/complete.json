@@ -1,0 +1,8 @@
+{
+  "compatibility_sha256": "053bc5a277dc9e726ec51b2dfd3d0c0b2caa5cb78f6e14d63d6412188d111248",
+  "files": {
+    "metrics.json": "53ca20c3da8ff4c521bf4e4230c0cef80c55ede606890f2c3e93af9afce53579",
+    "predictions.csv": "35810e3321bb78383e949c2d76ace060004f5b74568cc269a87ec82226df6a28"
+  },
+  "completed_at_utc": "2026-11-28T13:51:44.781362+00:00"
+}

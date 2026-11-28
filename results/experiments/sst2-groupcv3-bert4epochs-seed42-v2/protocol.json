@@ -1,0 +1,66 @@
+{
+  "protocol": {
+    "schema": 2,
+    "dataset": "nyu-mll/glue/sst2",
+    "source_split": "train",
+    "n_examples": 67349,
+    "dataset_fingerprint": "e0f6962d602757cb",
+    "assignments_sha256": "af17ad4dae26f8a222a2d76d74130c2bfdc697ac499cbbc791b09a92599840ca",
+    "splitter": {
+      "name": "StratifiedGroupKFold",
+      "n_splits": 3,
+      "shuffle": true,
+      "random_state": 42,
+      "sklearn_version": "1.7.2"
+    },
+    "grouping": {
+      "normalization": "' '.join(sentence.lower().split())",
+      "id": "sha256(UTF-8(normalized_sentence)).hexdigest()",
+      "source_order": "official train idx",
+      "n_groups": 66978,
+      "conflicting_groups": 5,
+      "conflict_policy": "retain every row and original label in the same group"
+    },
+    "tfidf": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2,
+      "max_df": 1.0,
+      "max_features": 100000,
+      "lowercase": true,
+      "stop_words": null,
+      "sublinear_tf": true,
+      "use_idf": true,
+      "smooth_idf": true,
+      "norm": "l2"
+    },
+    "logistic_regression": {
+      "C": 1.0,
+      "penalty": "l2",
+      "solver": "lbfgs",
+      "max_iter": 1000,
+      "tol": 0.0001,
+      "class_weight": null,
+      "random_state": 42
+    },
+    "bert": {
+      "model": "bert-base-uncased",
+      "epochs": 4,
+      "learning_rate": 2e-05,
+      "seed": 42,
+      "max_length": 64,
+      "train_batch_size": 16,
+      "gradient_accumulation_steps": 1,
+      "scheduler": "linear",
+      "warmup_ratio": 0.0,
+      "weight_decay": 0.0,
+      "optim": "adamw_torch",
+      "max_grad_norm": 1.0
+    },
+    "pretrained_revision": "86b5e0934494bd15c9632b12f734a8a67f723594"
+  },
+  "protocol_sha256": "2ec6254cdee4addf4eccc7477fd096cbe9acb9de74f692a7969ac027d853becc",
+  "created_at_utc": "2026-11-28T13:27:02.610473+00:00"
+}

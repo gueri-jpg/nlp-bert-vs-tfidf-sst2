@@ -1,0 +1,20 @@
+{
+  "fold": 3,
+  "compatibility_sha256": "6525c67444e957d5d0157fbded62a7d87427bf81a8a5523fb815d1820ff9a49d",
+  "global_step": 11228,
+  "epoch": 4.0,
+  "training_seconds_retained": 1279.2130055850002,
+  "gpu": "Tesla T4",
+  "fp16": true,
+  "peak_gpu_allocated_gib": 2.0839438438415527,
+  "runtime_versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.6",
+    "accelerate": "1.15.0",
+    "datasets": "4.8.5",
+    "numpy": "2.4.6",
+    "tokenizers": "0.22.2",
+    "torch_runtime": "2.14.1+cu130"
+  },
+  "initial_head_sha256": "0077d8c98f569fbe995f332a7f42c7e7ac64fc47522e2d346fe5f78cbeabdc4f"
+}

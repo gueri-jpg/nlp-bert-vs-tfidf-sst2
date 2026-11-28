@@ -1,0 +1,48 @@
+{
+  "status": "passed",
+  "full_prediction_audit": true,
+  "training_launched": false,
+  "archive_sha256": "e9648515a0dda172b3f2f50c16fdc07337d258898298ed54e49c971bcf51f105",
+  "n_examples": 67349,
+  "n_groups": 66978,
+  "n_conflicting_groups": 5,
+  "n_rows_in_conflicting_groups": 10,
+  "assignment_sha256": "af17ad4dae26f8a222a2d76d74130c2bfdc697ac499cbbc791b09a92599840ca",
+  "official_train_cached_identity_verified": true,
+  "n_verified_bundles": 15,
+  "n_tfidf_predictions": 67349,
+  "n_bert_predictions": 269396,
+  "steps_per_fold": [
+    11232,
+    11220,
+    11228
+  ],
+  "folds": [
+    {
+      "fold": 1,
+      "n_train": 44925,
+      "n_validation": 22424,
+      "group_overlap": 0
+    },
+    {
+      "fold": 2,
+      "n_train": 44874,
+      "n_validation": 22475,
+      "group_overlap": 0
+    },
+    {
+      "fold": 3,
+      "n_train": 44899,
+      "n_validation": 22450,
+      "group_overlap": 0
+    }
+  ],
+  "std_ddof": 1,
+  "training_loss_scope": "exported online example-weighted epoch mean; full batch trace unavailable",
+  "training_loss_independently_reconstructible_from_sparse_history": false,
+  "checkpoint_weights_present": false,
+  "derived_files_sha256": {
+    "prediction_audit.csv": "de3c7fd4ba5e336f17a4fc42dc0878ebfef1e440e87f41a4e9cedbee34f44c88",
+    "epoch_transitions.csv": "5e1f01f192c7722a15a003312b35eb4c51fc1869844e80b0c7897b4ea9b0a0db"
+  }
+}

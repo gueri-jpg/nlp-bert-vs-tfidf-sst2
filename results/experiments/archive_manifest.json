@@ -1,0 +1,558 @@
+{
+  "archive_filename": "sst2-groupcv3-bert4epochs-seed42-v2_results (1).zip",
+  "archive_bytes": 14261727,
+  "archive_sha256": "e9648515a0dda172b3f2f50c16fdc07337d258898298ed54e49c971bcf51f105",
+  "run_id": "sst2-groupcv3-bert4epochs-seed42-v2",
+  "entries": [
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/fold_assignments.csv",
+      "bytes": 12387917,
+      "sha256": "af17ad4dae26f8a222a2d76d74130c2bfdc697ac499cbbc791b09a92599840ca",
+      "integrated": false,
+      "reason": "raw_assignments_or_predictions_kept_in_local_archive"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert_fold_epoch_metrics.csv",
+      "bytes": 3581,
+      "sha256": "2eb58655dba0f3076d8e9522398645ba11cdc754a2c6a1f836197ab0b5971454",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/tfidf_summary.csv",
+      "bytes": 906,
+      "sha256": "ca99a22a3abd6fe8df3dfe3944670be10eda005f2d04dbb094fe8b0c64237b76",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert_oof_epoch_metrics.json",
+      "bytes": 2287,
+      "sha256": "c776c2e37977746a33b584755d639190cd953657a30996f4786d86bd683dc86f",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/progress.json",
+      "bytes": 113,
+      "sha256": "d12705d9de0903219661487f025d62ab58e5aee25bf08a0c665a463ad5ddadf5",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/summary.md",
+      "bytes": 5383,
+      "sha256": "71798a7c52e1a6084fbd77c7b30f078e41fed81613dafc101ac7eaa01e909815",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/protocol.json",
+      "bytes": 1830,
+      "sha256": "9c3ddc64d9151942ee24c5afe1b4848e004e587064c3ded8488e2d5aa74006fc",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert_epoch_summary.csv",
+      "bytes": 2861,
+      "sha256": "183066aa94e3a8c60b56e4ecef2fe5fa73418d1b46dcb948a3163ad4cbf9e4d9",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/fold_audit.csv",
+      "bytes": 1036,
+      "sha256": "67774aa9715d11f3b3ef68b6d03356e74136423042271766a439b24b9deca6d0",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/tfidf_oof_metrics.json",
+      "bytes": 501,
+      "sha256": "a571f59fd27a05e15c431f14f764539f5c59e9aa7f34f37cb5fa4517359b6e4a",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert_learning_curves.png",
+      "bytes": 91977,
+      "sha256": "4073eb991ba8f7eef3e715db141f83f512e28fc18d1096e8901fc8d14c70831e",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/tfidf_fold_metrics.csv",
+      "bytes": 782,
+      "sha256": "aa50ee1e5123a6a7ce7f20cc7caacb21ac2639e7aacd0f4b5f9182ce3f93ef79",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert_probability_metrics.png",
+      "bytes": 93580,
+      "sha256": "0075b357ad6acb628394b66a7c0ea11333038416d7f4df06a04f32ab47ca203a",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/conflicting_groups.csv",
+      "bytes": 577,
+      "sha256": "109fffc2437074c86be19b690c546980fa2963e0d6673af48d10ee44364aa705",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/initial_head.json",
+      "bytes": 155,
+      "sha256": "2bce0051f0f8f216ae54810a3bfec9950ae6240bb98e76eed823174877d7fb19",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/tfidf/fold_3/predictions.csv",
+      "bytes": 810456,
+      "sha256": "76f30d5806937e380863d37e4b70807b1c74bbffb08762915cc9e0edd4e76f10",
+      "integrated": false,
+      "reason": "raw_assignments_or_predictions_kept_in_local_archive"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/tfidf/fold_3/complete.json",
+      "bytes": 351,
+      "sha256": "a9138606c8af2efc500e3a9c0bec369ce75e358d900d018d4974db9bb4227fcc",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/tfidf/fold_3/metrics.json",
+      "bytes": 1552,
+      "sha256": "057ba5fcf6de7aeb50bbdb35719cfae5eaf0bcc90af5f32b8e7662da1b8b91a9",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/tfidf/fold_2/predictions.csv",
+      "bytes": 811416,
+      "sha256": "35810e3321bb78383e949c2d76ace060004f5b74568cc269a87ec82226df6a28",
+      "integrated": false,
+      "reason": "raw_assignments_or_predictions_kept_in_local_archive"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/tfidf/fold_2/complete.json",
+      "bytes": 351,
+      "sha256": "6b12cc5dfc28116583404c9f8005fb9d10b71586f8f7f0a8fcc4b50461d59402",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/tfidf/fold_2/metrics.json",
+      "bytes": 1551,
+      "sha256": "53ca20c3da8ff4c521bf4e4230c0cef80c55ede606890f2c3e93af9afce53579",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/tfidf/fold_1/predictions.csv",
+      "bytes": 809672,
+      "sha256": "e46d68a2dc7fed63cd0387037b816650d8c1f0f7cd187f21a71753057894356a",
+      "integrated": false,
+      "reason": "raw_assignments_or_predictions_kept_in_local_archive"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/tfidf/fold_1/complete.json",
+      "bytes": 351,
+      "sha256": "b32f3f3cc66ed7aa554ebc863a1f15c3418cc12a554c8da7c0692f0f3c8876a3",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/tfidf/fold_1/metrics.json",
+      "bytes": 1554,
+      "sha256": "445f04fecaab838be326826d2f2b4a2f58c95d233d6e6013e15c02fff7f46145",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_3/fold_complete.json",
+      "bytes": 606,
+      "sha256": "0178f51c470ad44da4d4dd561f259206c7ccb4446f8e7577cd40de03de70df93",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_3/started.json",
+      "bytes": 246,
+      "sha256": "2814482272de9ea766f4e15b7bc7fb69aabc0d11e5414e58ff039987e30d3655",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_2/fold_complete.json",
+      "bytes": 602,
+      "sha256": "9b855309108ddaa3edb447316751df9d4ea6ebe0cbf035cb7adabb4a0638c81d",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_2/started.json",
+      "bytes": 246,
+      "sha256": "fc74e114aca5c228cf253159a22ebebdc003b01f114bdb20695c7041be3ff100",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_1/fold_complete.json",
+      "bytes": 602,
+      "sha256": "9a319acf4d3b471f82c14aa581f5b504fb666fd5e1e5576ec8bcfa4f588498de",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_1/started.json",
+      "bytes": 246,
+      "sha256": "2ab321d0d382a1b0c79b409b59e122a0fe1a26f708f30d62d5affed70168b271",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_1/epoch_4/predictions.csv",
+      "bytes": 2281438,
+      "sha256": "140ef513aabd0d73ef35aeb9849d4a2a4fd9deb28273ea78d039c72878cd9db0",
+      "integrated": false,
+      "reason": "raw_assignments_or_predictions_kept_in_local_archive"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_1/epoch_4/complete.json",
+      "bytes": 447,
+      "sha256": "5b369301404d52062beee3153518dd32507997d08662ce72a74dba9a247226aa",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_1/epoch_4/metrics.json",
+      "bytes": 7159,
+      "sha256": "822448ad1d604546f80eddfcb83a28b52979568402828c3e0ddff1c54e6b18f3",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_1/epoch_4/training_history.csv",
+      "bytes": 18572,
+      "sha256": "14f746a55bbb9b28d2d96f9314aeda9a5628c8359ba255ee427b86569aa97a98",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_1/epoch_1/predictions.csv",
+      "bytes": 2279901,
+      "sha256": "fdaba0d243c58718a24aa2be0bcb74a547cc819c6a13122709f7e1ef132d9413",
+      "integrated": false,
+      "reason": "raw_assignments_or_predictions_kept_in_local_archive"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_1/epoch_1/complete.json",
+      "bytes": 447,
+      "sha256": "4473af2321bc1b8dd2f2d28553b8baf3c7ad9977dcbe4c2fd753d6d16d49c47a",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_1/epoch_1/metrics.json",
+      "bytes": 7154,
+      "sha256": "00e085771ebe0ae797173d36f47b5004c75069874317682ff51e02a70711c326",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_1/epoch_1/training_history.csv",
+      "bytes": 4771,
+      "sha256": "9e5024d840ec3fef27c82b9ffc0b10d7d34b3358b0a24256b3aecaa823bd8e9f",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_1/epoch_2/predictions.csv",
+      "bytes": 2283681,
+      "sha256": "33f8b74e19f79a6cb430c6b3b0d5b6ab3f33c74f194405e23ad7e278b9b8c55d",
+      "integrated": false,
+      "reason": "raw_assignments_or_predictions_kept_in_local_archive"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_1/epoch_2/complete.json",
+      "bytes": 447,
+      "sha256": "d02d7c04220743cf7b1225751fa936bdfc88f03ecfdf5e7cfe2d5987c27bafca",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_1/epoch_2/metrics.json",
+      "bytes": 7153,
+      "sha256": "4eb72120d19f88fba7cc268baaffec41dc6c122d16ade2a6818e3c679850ffd7",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_1/epoch_2/training_history.csv",
+      "bytes": 9374,
+      "sha256": "a6551cc21efcc167c364cf0f395c5c8bf2f3faf2eea22002737e3b37ed851571",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_1/epoch_3/predictions.csv",
+      "bytes": 2285009,
+      "sha256": "d0708527060847e2db6cae21f2ddea92c1f494cdeb71424b4f617f91369de2e9",
+      "integrated": false,
+      "reason": "raw_assignments_or_predictions_kept_in_local_archive"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_1/epoch_3/complete.json",
+      "bytes": 447,
+      "sha256": "61e28df7328001339d0cb5496b192baf4d69156c4a14d8e88728ec2b959ea50f",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_1/epoch_3/metrics.json",
+      "bytes": 7158,
+      "sha256": "4f2d9343779cfbc3dba5c826bbcc4ff9b5587ace826757492179f6951fdf60e0",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_1/epoch_3/training_history.csv",
+      "bytes": 13929,
+      "sha256": "b4096b8a7b4da65e20c033b6be8d6dd67531c1f2359b7138ea995c01e290e6cc",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_2/epoch_4/predictions.csv",
+      "bytes": 2282382,
+      "sha256": "c2606cc8de6a89b34a754edc91b35826f7f560097c82093e494abfb1c9acef08",
+      "integrated": false,
+      "reason": "raw_assignments_or_predictions_kept_in_local_archive"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_2/epoch_4/complete.json",
+      "bytes": 447,
+      "sha256": "b8a7d6b5fdd5c21c99c3c84751bec694dbbfa68eee4efe61385c11ea41d8aeec",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_2/epoch_4/metrics.json",
+      "bytes": 7162,
+      "sha256": "d57056378ba69db8e76e5b5480d6bddcaf6871e8d7f737780acf53a076a1e3d3",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_2/epoch_4/training_history.csv",
+      "bytes": 18707,
+      "sha256": "86e7e644190f946c0973f6064eac733245c5b3248e798986ff04911d13cde5e7",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_2/epoch_1/predictions.csv",
+      "bytes": 2287356,
+      "sha256": "a31dfc1e1fa59f38c8e7523025403528b2021562b28e7ddca603e9d9d0339a88",
+      "integrated": false,
+      "reason": "raw_assignments_or_predictions_kept_in_local_archive"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_2/epoch_1/complete.json",
+      "bytes": 447,
+      "sha256": "039345b4c4d2ef0500d8f170d5ea73b87c1d5259c7ebcc255ca9277c57ca5de2",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_2/epoch_1/metrics.json",
+      "bytes": 7158,
+      "sha256": "ff87c56eaa2d4f040318f5dfefeede74cef7949324b5c807b8528069301f49be",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_2/epoch_1/training_history.csv",
+      "bytes": 4782,
+      "sha256": "e3a64de129b6d07ed766bcff3c03dcb3d3faa22eeb13d37d120119cdee4bb7c6",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_2/epoch_2/predictions.csv",
+      "bytes": 2288818,
+      "sha256": "17f4968b232a446b030b06781ac91355d5939cd50e5742c99c797c3e44bd5cc2",
+      "integrated": false,
+      "reason": "raw_assignments_or_predictions_kept_in_local_archive"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_2/epoch_2/complete.json",
+      "bytes": 447,
+      "sha256": "54ca085b3ebfbcb5bfd87758a43bfcb2972586e24d3a0fbef1f6c1a97aad5798",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_2/epoch_2/metrics.json",
+      "bytes": 7157,
+      "sha256": "322ba9995b8c605766cb1952d56a0e135e38a6e5fe64da837527990130c5b04b",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_2/epoch_2/training_history.csv",
+      "bytes": 9417,
+      "sha256": "f70b68d8fa4f31fedced52a213ee93ea9d7992a2245ba55b9a6bbe177071d79a",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_2/epoch_3/predictions.csv",
+      "bytes": 2291587,
+      "sha256": "68a13ec0f8c36a56d5b06f470960d6f2a964e1fcaacc3f2502ff28d7e2b0adeb",
+      "integrated": false,
+      "reason": "raw_assignments_or_predictions_kept_in_local_archive"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_2/epoch_3/complete.json",
+      "bytes": 447,
+      "sha256": "ff3971e90db948c6f85e93dcedf73abea38e3a4ec332cc1cc791f41fc68c037a",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_2/epoch_3/metrics.json",
+      "bytes": 7158,
+      "sha256": "686b63f51c1a60debea82c75ab959c157dff88d05b90b9eaecdfdc1dd9c7b6d6",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_2/epoch_3/training_history.csv",
+      "bytes": 14029,
+      "sha256": "df018c124b0f0c3bafe363272eadd3d72986bac24369c79682824e9611c0a9b0",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_3/epoch_4/predictions.csv",
+      "bytes": 2271510,
+      "sha256": "089931f5ea2c77f9f2e5b40906df82c4c4513ef1da18003a0ea13bb85b7d41bf",
+      "integrated": false,
+      "reason": "raw_assignments_or_predictions_kept_in_local_archive"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_3/epoch_4/complete.json",
+      "bytes": 447,
+      "sha256": "c4c819d2a7c3a4390a7d9188d993bb9ac8b0c65f64e02a5c804ebc0ebf93bcdc",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_3/epoch_4/metrics.json",
+      "bytes": 7162,
+      "sha256": "8126d9b422fe6e571290cc01bd3080d33bef8bbc4c402a149b0f83f451e1114c",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_3/epoch_4/training_history.csv",
+      "bytes": 18587,
+      "sha256": "ba5d82de7d0ae291f9d0f5a57d3c49f4920c8f8073712010b987c6f0577cc9b8",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_3/epoch_1/predictions.csv",
+      "bytes": 2283491,
+      "sha256": "a72930e9ec6b83f6f3ba9e267f7a89d09e71b53c7ddada9889648049e0011de3",
+      "integrated": false,
+      "reason": "raw_assignments_or_predictions_kept_in_local_archive"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_3/epoch_1/complete.json",
+      "bytes": 447,
+      "sha256": "742ef9cdb63674f70b02d9a1be982d3365f9d08be55bb5d1dd4b0a27a0351cc4",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_3/epoch_1/metrics.json",
+      "bytes": 7157,
+      "sha256": "9f6930af4c33780170d7f041b6fe5e6321851204378b09f4b5930ed9199607cb",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_3/epoch_1/training_history.csv",
+      "bytes": 4770,
+      "sha256": "6bce49099aa6323a3c764ac1de070bd37f0d1f593f75a349bd72274af787431a",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_3/epoch_2/predictions.csv",
+      "bytes": 2283814,
+      "sha256": "c7ca4f18565d33b18a192ac1ca9be936bedb3c6244c36ebbc77d3d504ac7e520",
+      "integrated": false,
+      "reason": "raw_assignments_or_predictions_kept_in_local_archive"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_3/epoch_2/complete.json",
+      "bytes": 447,
+      "sha256": "291e0ca36ff1b4bb367a1993fe738be4e1eb98bfc9b3a5a7d7354a15acf2decc",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_3/epoch_2/metrics.json",
+      "bytes": 7160,
+      "sha256": "34f561b6d169eee3f562ebb4de130ebe88613883fe013c8ece2580771caddd4d",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_3/epoch_2/training_history.csv",
+      "bytes": 9373,
+      "sha256": "07af4f5418aaae7cb9036c35df44f260c6a69385e79f70aa9f515494f5794d8b",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_3/epoch_3/predictions.csv",
+      "bytes": 2275537,
+      "sha256": "ffc02157b03968c9eb5e642d12436bd3dfa174de61977775e72b3bc58e16a15d",
+      "integrated": false,
+      "reason": "raw_assignments_or_predictions_kept_in_local_archive"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_3/epoch_3/complete.json",
+      "bytes": 447,
+      "sha256": "9cc9f79b4498ea4c5a8981b56fdece70dd183a9a9b8bea69ca266552aa44f29e",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_3/epoch_3/metrics.json",
+      "bytes": 7157,
+      "sha256": "861611e0bd100feeed761140dc6b834721d836dfa1d425e005135d3904dbc3cc",
+      "integrated": true,
+      "reason": "source_lightweight"
+    },
+    {
+      "path": "sst2-groupcv3-bert4epochs-seed42-v2/bert/fold_3/epoch_3/training_history.csv",
+      "bytes": 13939,
+      "sha256": "6685b42179ad87a31f93cfac929378a77a44f919a6ac4a7fb42f51999b4324cc",
+      "integrated": true,
+      "reason": "source_lightweight"
+    }
+  ],
+  "n_files": 78,
+  "n_integrated": 62,
+  "integrated_bytes": 445336,
+  "n_archive_only": 16
+}

@@ -44,3 +44,6 @@ temp/
 Thumbs.db
 
 # Les résultats réels de la baseline restent versionnables.
+
+# Dossier local de soumission : copies des livrables conservés dans le dépôt.
+submission/

@@ -1,0 +1,9 @@
+{
+  "compatibility_sha256": "6525c67444e957d5d0157fbded62a7d87427bf81a8a5523fb815d1820ff9a49d",
+  "files": {
+    "metrics.json": "34f561b6d169eee3f562ebb4de130ebe88613883fe013c8ece2580771caddd4d",
+    "predictions.csv": "c7ca4f18565d33b18a192ac1ca9be936bedb3c6244c36ebbc77d3d504ac7e520",
+    "training_history.csv": "07af4f5418aaae7cb9036c35df44f260c6a69385e79f70aa9f515494f5794d8b"
+  },
+  "completed_at_utc": "2026-11-28T14:22:08.570536+00:00"
+}

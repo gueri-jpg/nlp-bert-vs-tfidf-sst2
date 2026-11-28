@@ -1,0 +1,6 @@
+{
+  "tfidf_folds": 3,
+  "bert_fold_epochs": 12,
+  "expected_tfidf_folds": 3,
+  "expected_bert_fold_epochs": 12
+}

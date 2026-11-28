@@ -1,0 +1,66 @@
+{
+  "model": "tfidf_logistic_regression",
+  "fold": 2,
+  "n_train": 44874,
+  "n_validation": 22475,
+  "accuracy": 0.9033592880978866,
+  "precision": 0.8988251661771526,
+  "recall": 0.930915786103106,
+  "f1": 0.9145890680298859,
+  "n_errors": 2172,
+  "confusion_matrix": [
+    [
+      8674,
+      1309
+    ],
+    [
+      863,
+      11629
+    ]
+  ],
+  "log_loss": 0.3437010103102399,
+  "brier": 0.09788508338951317,
+  "ece_10_bins": 0.148415709993709,
+  "mean_confidence": 0.7549435781041776,
+  "mean_error_confidence": 0.6143407330137864,
+  "n_errors_conf_ge90": 17,
+  "n_errors_conf_gt99": 0,
+  "training_seconds": 3.0499319519999517,
+  "vocabulary_size": 65726,
+  "hyperparameters": {
+    "tfidf": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2,
+      "max_df": 1.0,
+      "max_features": 100000,
+      "lowercase": true,
+      "stop_words": null,
+      "sublinear_tf": true,
+      "use_idf": true,
+      "smooth_idf": true,
+      "norm": "l2"
+    },
+    "logistic_regression": {
+      "C": 1.0,
+      "penalty": "l2",
+      "solver": "lbfgs",
+      "max_iter": 1000,
+      "tol": 0.0001,
+      "class_weight": null,
+      "random_state": 42
+    }
+  },
+  "provenance": {
+    "protocol": "2ec6254cdee4addf4eccc7477fd096cbe9acb9de74f692a7969ac027d853becc",
+    "fold": 2,
+    "train_idx": "1cee4a099d5cc6525881512630392f4b31a319002b352df3097f9c6bc0440cd6",
+    "valid_idx": "60ad442f89c4afca36d89a2658fa6261d86392666330f51962bb8c4395fec593",
+    "versions": {
+      "numpy": "2.4.6",
+      "scikit-learn": "1.7.2"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "pdf": "report/rapport_final_BERT_vs_TFIDF_SST2.pdf",
+  "pdf_pages": 14,
+  "pdf_sha256": "875ac65a7abb74659883a0124ae6aae8d1773e561e29ccee8e69f063b73bb137",
+  "pdf_origin": "User-supplied LaTeX PDF, copied byte-identically from submission/rapport_ECC_BERT_TFIDF_apercu.pdf",
+  "pdf_tex_source_included": false,
+  "pdf_scientific_figure_pixels_match_sources": true,
+  "notebooks_valid": true,
+  "notebooks_unchanged_since_validation": true,
+  "historical_69_cell_outputs_preserved": true,
+  "historical_scientific_files_unchanged": 103,
+  "lightweight_cv_sources_byte_identical": 62,
+  "primary_metrics": {
+    "TF-IDF": {
+      "accuracy": 0.805045871559633,
+      "precision": 0.7830578512396694,
+      "recall": 0.8536036036036037,
+      "f1": 0.8168103448275862,
+      "n_errors": 170
+    },
+    "BERT": {
+      "accuracy": 0.9254587155963303,
+      "precision": 0.9201773835920177,
+      "recall": 0.9346846846846847,
+      "f1": 0.9273743016759777,
+      "n_errors": 65
+    }
+  },
+  "paired_predictions": {
+    "both_correct": 671,
+    "both_wrong": 34,
+    "bert_only_correct": 136,
+    "tfidf_only_correct": 31
+  },
+  "personal_inference": "prepared_not_executed_missing_finetuned_weights",
+  "submission_files": {
+    "bert_vs_tfidf_sst2.ipynb": {
+      "bytes": 1119547,
+      "sha256": "78c8647eb56e89a830da0b3338f73612ac4f66637cf1ee73d4274373961211d3"
+    },
+    "experiments_cross_validation.ipynb": {
+      "bytes": 316364,
+      "sha256": "e68ae02097c35c26890b75c9b8604f089265b6700e2602ea344e85f498f7767a"
+    },
+    "rapport_ECC_BERT_TFIDF_apercu.pdf": {
+      "bytes": 1139258,
+      "sha256": "875ac65a7abb74659883a0124ae6aae8d1773e561e29ccee8e69f063b73bb137"
+    }
+  },
+  "zip_entries": 3,
+  "zip_integrity": "passed",
+  "zip_excluded_from_publication": true,
+  "missing_markdown_links": [],
+  "secret_pattern_matches": [],
+  "training_launched": false,
+  "email_sent": false,
+  "full_notebook_execution_performed": false
+}
