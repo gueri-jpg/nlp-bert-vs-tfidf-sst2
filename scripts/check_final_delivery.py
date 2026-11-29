@@ -119,8 +119,12 @@ def pdf_checks():
     with pymupdf.open(pdf) as document:
         text = '\n'.join(page.get_text() for page in document)
         assert len(document) == 20
+        cover = document[0].get_text()
+        assert 'Encadrant' not in cover and 'Élèves' in cover
+        for name in ['Tiendrebeogo Baowendsom Arlette', 'RABO Gueriatou', 'Serge-Désiré ZOLA']:
+            assert name in cover, ('Cover', name)
         for token in ['Tiendrebeogo Baowendsom Arlette', 'RABO Gueriatou', 'Serge-Désiré ZOLA',
-                      '92,32', '80,39', '92,55', '80,50', 'Frozen BERT', 'Cinq phrases personnelles',
+                      '92,32', '80,39', '92,55', '80,50', 'Frozen BERT', 'cinq phrases inédites',
                       'Wonderful, another predictable twist', 'the uneven story left me frustrated',
                       'dropout', 'Bibliographie']:
             assert token in text, ('PDF', token)
@@ -164,7 +168,7 @@ def links_and_git():
             assert not secret.search(path.read_text(encoding='utf-8')), ('Secret pattern', path)
     run(GIT+['diff', '--check'])
     ignored = run(GIT+['check-ignore', '.cache/final_delivery/bonus_original.ipynb',
-                           'submission/README_SOUMISSION.md', 'submission_BERT_vs_TFIDF_SST2_FINAL.zip',
+                           'submission/rapport_final_BERT_vs_TFIDF_SST2.pdf', 'submission_BERT_vs_TFIDF_SST2_FINAL.zip',
                            'model.safetensors', 'pytorch_model.bin']).splitlines()
     assert len(ignored) == 5
     return {'candidate_files': len(files), 'markdown_links': 'passed', 'diff_check': 'passed',

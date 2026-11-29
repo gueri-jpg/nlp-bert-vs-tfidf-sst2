@@ -1,10 +1,9 @@
 % Projet Overleaf adapte du template officiel ECC fourni par l'etudiant.
 % Classe et logos d'origine conserves (rapportECC.cls, logos/).
-% Donnees du rapport : document scientifique valide le 28 novembre 2026.
-% IMPORTANT : renseigner les champs AUTEURS et ENCADRANTS avant la remise.
+% Donnees : experiences scientifiques et exports verifies du projet SST-2.
 \documentclass{rapportECC}
 \errorcontextlines=100
-\usepackage{booktabs,tabularx,array,enumitem,microtype,xcolor,csquotes}
+\usepackage{booktabs,tabularx,array,enumitem,microtype,xcolor,csquotes,etoolbox}
 \usepackage[backend=bibtex,style=authoryear,sorting=nyt]{biblatex}
 \addbibresource{bibtex.bib}
 \setlength{\emergencystretch}{3em}
@@ -12,19 +11,30 @@
 \setlength{\parskip}{0.35em}
 \setlength{\parindent}{0pt}
 \captionsetup{font=small}
-\hypersetup{pdftitle={BERT vs TF-IDF sur SST-2},pdfsubject={Rapport scientifique - Module 7 NLP},pdfauthor={Tiendrebeogo Baowendsom Arlette et RABO Gueriatou},colorlinks=false}
+\hypersetup{pdftitle={BERT vs TF-IDF sur SST-2},pdfsubject={Rapport scientifique - Module 7 NLP},pdfauthor={Tiendrebeogo Baowendsom Arlette, RABO Gueriatou et Serge-Désiré ZOLA},colorlinks=false}
 \newcommand{\legende}[2]{\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=6.4cm,keepaspectratio]{#1}\caption{#2}\end{figure}}
 \newcommand{\erroritem}[6]{\subsubsection*{Exemple #1 --- #2}\emph{\enquote{#3}}\par\textbf{Réel :} #4 ; \textbf{BERT :} #5.\par #6\par}
 \renewcommand{\arraystretch}{1.24}
 
+% Adapter la couverture aux trois eleves sans modifier la classe ECC fournie.
+\patchcmd{\fairepagedegarde}{\begin{minipage}{0.5\textwidth}}{\begin{minipage}{0.9\textwidth}}{}
+  {\PackageError{Couverture}{Bloc des eleves introuvable}{Verifier le template ECC.}}
+\patchcmd{\fairepagedegarde}
+  {\begin{minipage}{0.4\textwidth}
+    \begin{flushright} \large
+    \emph{\textbf{Encadrants :}} \\
+    \Encadrants\\
+    \end{flushright}
+    \end{minipage}}
+  {}{}{\PackageError{Couverture}{Bloc des encadrants introuvable}{Verifier le template ECC.}}
+
 \begin{document}
 
-% ----------- Informations a completer AVANT ENVOI -----------
+% ----------- Informations institutionnelles -----------
 \titre{BERT vs TF-IDF sur SST-2}
 \UE{NLP --- Module 7}
 \sujet{Transformers, classification de sentiments et comparaison de modèles}
-\eleves{Tiendrebeogo Baowendsom Arlette\\RABO Gueriatou}
-\Encadrants{Serge-Désiré ZOLA}
+\eleves{Tiendrebeogo Baowendsom Arlette\\RABO Gueriatou\\Serge-Désiré ZOLA}
 % -----------------------------------------------------------
 
 \fairemarges
@@ -37,8 +47,8 @@ La baseline historique atteint 80,50\,\% d'accuracy et le BERT full historique 9
 Une réplication indépendante atteint 92,32\,\%, contre 80,39\,\% pour un encodeur BERT gelé avec tête entraînable.
 L'écart full reproduit--frozen est de 11,93 points, sans pouvoir l'attribuer exclusivement au gel, notamment
 parce que leurs learning rates diffèrent. Le dropout de l'encodeur frozen était actif pendant l'apprentissage.
-Une analyse de dix erreurs historiques, une validation croisée groupée distincte et cinq phrases personnelles
-réellement classées par le full reproduit complètent l'étude. Les résultats soulignent des limites sur la négation,
+Une analyse de dix erreurs historiques, une validation croisée groupée distincte et cinq phrases inédites
+classées par le full reproduit complètent l'étude. Les résultats soulignent des limites sur la négation,
 les opinions mixtes et l'ironie ; ils ne démontrent ni causalité interne ni généralisation indépendante.
 
 \textbf{Mots-clés :} SST-2 ; TF-IDF ; BERT ; fine-tuning ; encodeur gelé ; analyse de sentiments ; confiance.
@@ -46,9 +56,9 @@ les opinions mixtes et l'ironie ; ils ne démontrent ni causalité interne ni g�
 \tabledematieres
 
 \section{Introduction}
-La classification de sentiments consiste ici à prédire si une critique de film exprime un jugement négatif ou positif. Ce projet universitaire compare une représentation lexicale TF-IDF suivie d'une régression logistique à un encodeur BERT préentraîné, adapté par apprentissage supervisé. L'objectif est de mesurer les performances sur une même validation SST-2, d'examiner les erreurs de classification et de discuter les limites des probabilités prédites.
+La classification de sentiments consiste ici à prédire si une critique de film exprime un jugement négatif ou positif. Cette étude compare une représentation lexicale TF-IDF suivie d'une régression logistique à un encodeur BERT préentraîné, adapté par apprentissage supervisé. L'objectif est de mesurer les performances sur une même validation SST-2, d'examiner les erreurs de classification et de discuter les limites des probabilités prédites.
 
-Les trois livrables demandés sont le notebook BERT, le reporting des performances et la comparaison avec TF-IDF. L'expérience principale correspond à un véritable fine-tuning de deux époques ; la validation croisée groupée à trois folds et quatre époques constitue une \emph{étude complémentaire indépendante}. Aucun entraînement n'a été effectué pour réaliser le présent rapport.
+La démarche associe la mise en œuvre des deux approches, leur évaluation quantitative et l'analyse qualitative de leurs erreurs. L'expérience principale repose sur un fine-tuning de deux époques. Une validation croisée groupée à trois folds et quatre époques, ainsi qu'une étude de l'encodeur gelé, approfondissent l'analyse dans des protocoles distincts. Les interprétations reposent sur les prédictions et historiques des apprentissages réalisés.
 
 \section{Jeu de données et protocole d'évaluation}
 SST-2 est la configuration binaire du Stanford Sentiment Treebank utilisée dans GLUE \parencite{socher2013,wang2018}. Les textes sont des critiques de films en anglais ; le train officiel contient également des fragments annotés. Les classes sont \textbf{0 = négatif} et \textbf{1 = positif}. Le train sert à ajuster les modèles et la validation officielle à les évaluer. Les labels du test officiel ne sont pas exploités.
@@ -69,10 +79,10 @@ La validation est observée pendant l'entraînement BERT : elle ne constitue don
 \section{Baseline TF-IDF et régression logistique}
 TF-IDF représente chaque texte par des poids lexicaux, valorisant un terme dans son document et pondérant sa fréquence par sa rareté dans le corpus d'apprentissage. Les unigrammes et bigrammes conservent des voisinages locaux, sans produire de représentation contextuelle de chaque occurrence comme BERT. Une régression logistique régularisée apprend ensuite la séparation des sentiments \parencite{pedregosa2011}.
 
-Le vocabulaire, les IDF et le classifieur ont été ajustés exclusivement sur le train officiel. Le résultat initial (commit Git \texttt{ecb4c82}) reste la référence de l'expérience principale.
+Le vocabulaire, les IDF et le classifieur ont été ajustés exclusivement sur le train officiel. Cette configuration constitue la référence lexicale de l'expérience principale.
 
 \begin{table}[H]\centering\small
-\caption{Hyperparamètres réellement utilisés pour TF-IDF et régression logistique.}
+\caption{Hyperparamètres de TF-IDF et de la régression logistique.}
 \begin{tabularx}{\linewidth}{@{}p{3.5cm}X@{}}\toprule
 Composant & Configuration \\\midrule
 TF-IDF & \texttt{ngram\_range=(1,2)}, \texttt{min\_df=2}, \texttt{max\_df=1.0}, \texttt{max\_features=100000} \\
@@ -85,14 +95,14 @@ Dimensions apprises & 74\,055 caractéristiques \\\bottomrule
 L'apprentissage CPU enregistré dure 6,43 secondes. Ce temps couvre l'ajustement, mais ne forme pas un benchmark matériel équitable avec l'expérience BERT sur GPU, qui inclut aussi des validations et sauvegardes.
 
 \section{BERT-base et fine-tuning supervisé}
-Le modèle est \texttt{bert-base-uncased}, le BERT-base original d'environ 110 millions de paramètres \parencite{devlin2019,bertcard}. Le notebook compte précisément \textbf{109\,483\,778 paramètres entraînables}, tête binaire comprise. \texttt{distilbert-base-uncased} était proposé dans le cours comme alternative facultative pour un CPU limité : \textbf{il n'a pas été utilisé dans ce projet}.
+Le modèle est \texttt{bert-base-uncased}, le BERT-base original d'environ 110 millions de paramètres \parencite{devlin2019,bertcard}. Il comprend précisément \textbf{109\,483\,778 paramètres entraînables}, tête binaire comprise. \texttt{distilbert-base-uncased}, proposé dans le cours comme alternative facultative pour un CPU limité, n'est pas utilisé dans cette étude.
 
 WordPiece décompose les mots en sous-unités. Le tokenizer ajoute \texttt{[CLS]} en début et \texttt{[SEP]} en fin de séquence. Le padding égalise les longueurs dans un batch, tandis que l'\emph{attention mask} signale les positions actives. La longueur maximale 64 est fixée d'après les textes du train ; une troncature peut supprimer du contexte.
 
 Le préentraînement \emph{Masked Language Modeling} (MLM) apprend à prédire des tokens masqués et fournit des représentations contextuelles. Pour la classification SST-2, la représentation \texttt{[CLS]} alimente le pooler puis la tête binaire. Le fine-tuning supervisé ajuste l'encodeur et la tête sur les labels. Cela n'identifie pas causalement le mécanisme interne expliquant chaque gain ou erreur.
 
 \begin{table}[H]\centering\small
-\caption{Configuration du fine-tuning BERT principal réellement exécuté.}
+\caption{Configuration du fine-tuning BERT principal.}
 \begin{tabularx}{\linewidth}{@{}p{3.1cm}X@{}}\toprule
 Paramètre & Valeur \\\midrule
 Modèle & \texttt{bert-base-uncased}, nouvelle tête binaire initialisée après seed 42 \\
@@ -229,30 +239,27 @@ Ces observations suggèrent un \textbf{risque de surajustement probabiliste}, sa
 L'étude totalise 538\,792 présentations d'exemples et 269\,396 prédictions BERT. Les temps finaux additionnés représentent environ 3\,591,60 secondes sur T4, hors téléchargements, interruptions et calcul perdu. Le rapport complémentaire détaillé \path{report/cross_validation_analysis.md} décrit les évaluations, les prédictions OOF et les contrôles de provenance.
 
 \section{Réplication indépendante du BERT full}
-Le run \path{sst2-bert-full-replication-seed42-v2} est un nouvel apprentissage ; il ne reconstitue pas les poids historiques absents.
+La réplication constitue un nouvel apprentissage à partir du checkpoint préentraîné d'origine, et non une reprise des poids du modèle principal, qui ne sont plus disponibles.
 Il reprend \texttt{bert-base-uncased} à la révision préentraînée historique, les mêmes splits officiels, deux époques,
 LR \(2\times10^{-5}\), seed 42, longueur 64, batchs 16/32, accumulation 1, AdamW, scheduler linéaire sans warm-up
 et weight decay nul. Les 109\,483\,778 paramètres sont entraînables. Le modèle de fin d'époque 2 est imposé,
-sans sélection de meilleure époque selon la validation. Les manifestes et l'état Trainer attestent 8\,420 étapes.
+sans sélection de meilleure époque selon la validation. L'entraînement comprend 8\,420 étapes d'optimisation.
 
 L'accuracy est de 92,32\,\%, le F1 positif de 92,53\,\% et le nombre d'erreurs de 67.
 Cela représente deux erreurs de plus et 0,23 point d'accuracy de moins que le full historique.
-La proximité des scores ne garantit pas une reproduction bit à bit : les runs sont indépendants et leurs environnements diffèrent.
-La réplication enregistre Python 3.13.16, PyTorch 2.15.0, CUDA 13.2, Transformers 4.57.6,
-Accelerate 1.15.0 et Datasets 4.8.5, sur Tesla T4 en FP16. La configuration et les sorties historiques restent inchangées.
+La proximité des scores ne garantit pas une reproduction numérique exacte : les apprentissages sont indépendants et leurs environnements diffèrent.
+La réplication utilise Python 3.13.16, PyTorch 2.15.0, CUDA 13.2, Transformers 4.57.6,
+Accelerate 1.15.0 et Datasets 4.8.5, sur Tesla T4 en FP16.
 
-\section{Bonus : Frozen BERT réellement exécuté}
-Le run \path{sst2-bert-frozen-headlr1e-3-seed42-v1} recharge le même BERT-base initial.
-Les empreintes initiales de l'encodeur et de la tête sont identiques à celles du nouveau full.
+\section{Étude complémentaire : BERT avec encodeur gelé}
+Cette configuration reprend les mêmes paramètres initiaux d'encodeur et de tête que la réplication complète de BERT-base.
 Tous les paramètres de \texttt{model.bert}, pooler inclus, sont gelés ; seuls les poids et biais de la tête binaire,
 soit \textbf{1\,538 paramètres}, sont entraînables. Le LR de tête \(10^{-3}\) est fixé avant évaluation,
 avec deux époques et les mêmes données, tokenisation, batchs et seed.
 
-\textbf{Configuration authentique :} le dropout de l'encodeur frozen était \textbf{actif pendant l'apprentissage}.
-Le gel des poids par \texttt{requires\_grad=False} ne désactive pas le dropout.
-La correction préparatoire ultérieure forçant l'encodeur en \texttt{eval()} n'a pas été exécutée pour ces résultats.
-Les empreintes de l'encodeur avant/après sont identiques, tandis que celles de la tête changent, selon le manifeste.
-Les poids n'ont pas été téléchargés pour la présente vérification ; ces empreintes et le rechargement sont attestés par les exports et sorties Colab.
+\textbf{Régularisation pendant l'apprentissage :} le dropout de l'encodeur gelé reste \textbf{actif pendant l'apprentissage}.
+Le gel des paramètres n'implique pas la désactivation du dropout. Les résultats caractérisent donc un encodeur
+à poids fixes soumis à cette régularisation, et non une représentation déterministe extraite en mode évaluation.
 
 Le frozen atteint 80,39\,\% d'accuracy, 81,51\,\% de F1 et 171 erreurs.
 Il est proche de TF-IDF sur cet échantillon, avec une erreur de plus ; cette observation unique ne démontre aucune équivalence générale.
@@ -272,9 +279,7 @@ Full reproduit & 92,32 & 92,53 & 67 & 109\,483\,778 & 2 \\
 Frozen BERT & 80,39 & 81,51 & 171 & 1\,538 & 2 \\
 \bottomrule\end{tabularx}
 \end{table}
-Le nombre de coefficients du TF-IDF historique n'était pas exporté : il n'est pas inventé.
-La provenance du principal est \path{sst2-bert-seed42-v1} ; la baseline demeure celle du commit \texttt{ecb4c82}.
-Les nouveaux identifiants figurent dans les deux sections précédentes et dans leurs manifestes.
+Le nombre de coefficients TF-IDF n'ayant pas été enregistré, cette configuration est comparée uniquement par ses performances.
 
 \legende{figures/phase4_four_configurations.png}{Accuracy et F1 des quatre configurations, calculés depuis les exports réels.}
 \legende{figures/phase4_confusion_matrices.png}{Matrices de confusion du full reproduit et du frozen ; lignes : labels réels, colonnes : prédictions.}
@@ -282,6 +287,12 @@ Les nouveaux identifiants figurent dans les deux sections précédentes et dans 
 L'écart full reproduit--frozen vaut \textbf{11,93 points d'accuracy} et 11,02 points de F1, soit 104 erreurs de moins sur 872 exemples.
 L'adaptation supervisée complète est associée à un meilleur score dans cette comparaison ; les LR différents
 empêchent toutefois d'attribuer tout l'écart exclusivement au gel de l'encodeur. Une seule seed est étudiée.
+
+L'analyse appariée compte 674 succès communs et 40 erreurs communes ; 131 exemples sont réussis uniquement
+par le full reproduit, contre 27 uniquement par frozen. Le test exact bilatéral de McNemar
+(exploratoire, \(p\) brute \(\simeq 1{,}3786\times10^{-17}\)) met en évidence cette asymétrie des désaccords
+sur cette validation, sans isoler l'effet causal du gel. Les durées enregistrées, environ 824~s pour full
+et 210~s pour frozen (rapport d'environ 3,9), incluent évaluations et exports : ce ne sont pas des mesures de benchmark strictement comparables.
 
 \subsection{Entraînement et confiance des nouveaux runs}
 \begin{table}[H]\centering\small
@@ -302,15 +313,14 @@ Les log-loss finales reconstruites depuis les CSV valent 0,296153 pour full et 0
 Elles diffèrent légèrement des évaluations Trainer de fin d'époque (environ \(2{,}90\times10^{-5}\) et
 \(4{,}09\times10^{-5}\), respectivement) : les deux chemins numériques sont conservés sans correction artificielle.
 
-\section{Cinq phrases personnelles réellement testées}
-La démonstration provient uniquement du full reproduit, avec les poids dont l'empreinte SHA-256 déclarée commence par
-\texttt{be012374f1c4fd95}. Le checkpoint historique n'a pas été retrouvé : les cellules historiques 70--71 restent préparées,
-mais l'exigence qualitative est désormais démontrée par les cinq inférences authentiques du nouveau run.
+\section{Analyse qualitative de cinq phrases inédites}
+Cinq phrases rédigées pour examiner des appréciations explicites, une opinion mixte, une négation indirecte et une ironie possible
+sont classées par le BERT full reproduit. Cette analyse qualitative complète l'évaluation sur SST-2.
 Les annotations humaines sont des interprétations illustratives, pas des labels officiels ; aucune accuracy de généralisation
-n'est calculée sur cinq phrases. Aucune nouvelle prédiction TF-IDF ou frozen n'est attribuée à ces exemples.
+n'est calculée sur cinq phrases. Ces exemples n'ont pas fait l'objet d'une inférence TF-IDF ou frozen.
 
 \begin{table}[H]\centering\small
-\caption{Prédictions personnelles réelles du full reproduit ; probabilités finales exportées.}
+\caption{Classification de cinq phrases inédites par le full reproduit ; probabilités prédites.}
 \begin{tabularx}{\linewidth}{@{}Xrr@{}}\toprule
 Catégorie & Prédiction & Confiance (\%)\\\midrule
 Positif explicite & positif & 99,9714 \\
@@ -347,39 +357,52 @@ Lecture humaine préalable : ironie possible, tendance négative attendue. La pr
 \section{Discussion et limites méthodologiques}
 \begin{itemize}[leftmargin=*]
 \item La validation officielle a été observée pendant l'apprentissage et n'est pas un nouveau test indépendant ; la dernière époque est fixée, sans recherche d'hyperparamètres sur ces 872 exemples.
-\item Les LR full/frozen diffèrent. Le frozen exécuté conserve le dropout de l'encodeur actif au train ; la variante préparatoire eval n'a pas été exécutée.
+\item Les LR full/frozen diffèrent. Le dropout de l'encodeur gelé reste actif pendant l'apprentissage ; les résultats ne décrivent pas un encodeur maintenu en mode évaluation.
 \item Une seed et deux runs full indépendants ne permettent pas d'estimer une distribution de reproductibilité ou de prouver le rôle causal d'un mécanisme interne.
 \item Les scores CV concernent des validations internes du train, avec un scheduler sur quatre époques ; ils ne se comparent pas directement aux scores officiels à deux époques.
 \item Les hypothèses linguistiques sur dix erreurs et cinq phrases sont illustratives. Ni une erreur ni une probabilité élevée ne démontre une cause interne ou une calibration satisfaisante.
-\item La finalisation relit uniquement les exports et leurs empreintes : aucun entraînement ni nouvelle inférence n'a été effectué. Les poids restent sur Drive, hors du dépôt et du paquet de soumission.
+\item Les contrôles de provenance reposent sur les exports et les sorties Colab ; ils ne constituent pas un audit indépendant des poids des modèles.
 \end{itemize}
 
-\section{Conclusion générale --- sept lignes}
+\section{Conclusion générale}
 \begin{quote}\small
-TF-IDF atteint 80,50\,\% d'accuracy, contre 92,55\,\% pour le full historique.\\
-Le full reproduit atteint 92,32\,\%, et le frozen 80,39\,\%.\\
-Le MLM fournit des représentations contextuelles initiales à BERT.\\
-La représentation de \texttt{[CLS]} alimente le pooler et la tête binaire.\\
-Le fine-tuning supervisé adapte l'encodeur et la tête aux labels.\\
-Les cinq phrases illustrent des limites de nuance, négation et ironie.\\
-LR différents, une seed et validation observée limitent les conclusions.
+Sur SST-2, le fine-tuning complet de BERT atteint 92,55\,\% d'accuracy, contre 80,50\,\% pour TF-IDF.
+Le préentraînement MLM fournit des représentations contextuelles ; le token \texttt{[CLS]}, via le pooler,
+alimente la tête de classification. Le fine-tuning supervisé ajuste ensuite l'encodeur et cette tête aux labels.
+La réplication atteint 92,32\,\%, contre 80,39\,\% pour l'encodeur gelé. Les analyses qualitatives révèlent
+des difficultés de négation, de nuance et d'ironie. Les LR différents, une seule seed et l'absence de test indépendant
+limitent les conclusions causales et leur généralisation.
 \end{quote}
 
 \section{Bibliographie et reproductibilité}
 \nocite{sgkfdoc,scipydoc,transformersdoc}
 \printbibliography[heading=none]
 
-Les trois notebooks définitifs sont \path{bert_vs_tfidf_sst2.ipynb}, \path{experiments_cross_validation.ipynb}
-et \path{bonus_frozen_bert.ipynb}. Les exports vérifiés sont dans \path{results/phase4/}, avec les références historiques inchangées.
-Les 28 fichiers légers des nouveaux runs ont été téléchargés en accès anonyme au dossier Drive fourni et contrôlés par SHA-256.
-Les poids n'ont été ni téléchargés ni chargés localement pendant cette consolidation ; leurs empreintes sont celles déclarées par les manifestes Colab.
+\newpage
 
-Le dépôt est \url{https://github.com/gueri-jpg/nlp-bert-vs-tfidf-sst2}.
-Les résultats principaux et le complément CV étaient publiés au commit \texttt{f8127ca} ; la présente consolidation
-reste locale jusqu'à autorisation de commit/push. Le support du module 7, diapositives 28 à 30, fournit le cadre pédagogique.
+Le code et les résultats sont disponibles dans le dépôt
+\url{https://github.com/gueri-jpg/nlp-bert-vs-tfidf-sst2}.
+Les notebooks \path{bert_vs_tfidf_sst2.ipynb}, \path{experiments_cross_validation.ipynb}
+et \path{bonus_frozen_bert.ipynb} décrivent respectivement l'expérience principale, la validation croisée et les études complémentaires.
+La baseline TF-IDF correspond au commit \texttt{ecb4c82}, et le BERT principal à \path{sst2-bert-seed42-v1}.
+La réplication complète est identifiée par \path{sst2-bert-full-replication-seed42-v2},
+et l'encodeur gelé par \path{sst2-bert-frozen-headlr1e-3-seed42-v1}.
 
-Lire les sorties enregistrées sans exécuter les cellules ne nécessite aucun GPU. Les scripts
-\path{scripts/report_phase4.py --check} et \path{scripts/report_cross_validation.py --check} vérifient les exports sur CPU.
-De nouvelles inférences nécessiteraient les vrais poids ; les CSV, JSON et le ZIP léger ne les remplacent pas.
-Les checkpoints et modèles volumineux sont conservés sur Drive, avec accès de téléchargement des poids non testé dans cette finalisation.
+Les 28 exports de ces deux expériences, conservés dans \path{results/phase4/}, ont été obtenus par accès anonyme à Google Drive et contrôlés par SHA-256.
+Les manifestes indiquent des empreintes initiales identiques pour les deux modèles ; l'empreinte de l'encodeur gelé reste inchangée après apprentissage, tandis que celle de la tête change.
+Les cinq prédictions inédites proviennent exclusivement de la réplication complète ; le préfixe de l'empreinte déclarée des poids est \texttt{be012374f1c4fd95}.
+Le checkpoint du modèle principal étant indisponible, ces prédictions ne lui sont pas attribuées.
+Les poids restent sur Drive et n'ont été ni téléchargés ni chargés lors de l'audit ; leur accès en téléchargement n'a pas été testé.
+Les empreintes des poids et leur rechargement sont attestés par les manifestes et les sorties Colab, sans vérification locale indépendante des poids.
+
+La version scientifique de référence a été publiée sur \texttt{origin/main} au commit :
+\begin{center}
+\href{https://github.com/gueri-jpg/nlp-bert-vs-tfidf-sst2/commit/41afcce235ede045148ce8df2a37a608cec12738}{\texttt{41afcce235ede045148ce8df2a37a608cec12738}}
+\end{center}
+Cet identifiant a été vérifié localement et sur GitHub le 29 novembre 2026.
+Le support du module 7, diapositives 28 à 30, fournit le cadre pédagogique.
+
+Les tableaux et figures peuvent être vérifiés sur CPU, sans charger de modèle, avec les scripts
+\path{scripts/report_phase4.py --check} et \path{scripts/report_cross_validation.py --check}.
+De nouvelles inférences nécessitent les poids des modèles ; les seules prédictions exportées ne permettent pas de les reproduire.
 \end{document}

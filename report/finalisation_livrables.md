@@ -1,7 +1,7 @@
 # Bilan de finalisation locale — 29 novembre 2026
 
-La publication attend l'autorisation de commit/push. HEAD conservé : `f8127ca6f8173146c162b25d46618304677fa518`.
-Aucun entraînement, nouvelle inférence, envoi d'e-mail, commit ou push effectué.
+La consolidation scientifique de référence est publiée sur `origin/main` au commit `41afcce235ede045148ce8df2a37a608cec12738`, vérifié localement et sur GitHub le 29 novembre 2026. La révision éditoriale et la correction de la couverture sont accompagnées des sources et des contrôles de synchronisation.
+Aucun entraînement, nouvelle inférence ou envoi d'e-mail n'est effectué pour cette correction.
 Seules des lectures de CSV/JSON, vérifications CPU, synthèses Jupyter, figures
 et compilations LaTeX ont été exécutées pendant cette finalisation.
 
@@ -19,12 +19,12 @@ et compilations LaTeX ont été exécutées pendant cette finalisation.
   ont été remplacées par les contrôles effectifs prévus.
 - [PDF officiel ECC](rapport_final_BERT_vs_TFIDF_SST2.pdf) : 20 pages,
   couverture nominative confirmée, résumé, dix erreurs, CV, nouveaux runs,
-  cinq phrases personnelles, limites et conclusion de sept lignes.
+  cinq phrases inédites, limites et conclusion scientifique rédigée en paragraphe.
 - [Sources ECC](sources_ecc/README_OVERLEAF.md) : classe et cinq logos originaux
   vérifiés à l'identique ; dix figures et bibliographie. Compilation Tectonic 0.17.0.
-- Paquet local `submission/`, exactement trois notebooks, PDF et notice ;
+- Paquet local `submission/`, exactement trois notebooks et PDF ;
   `submission_BERT_vs_TFIDF_SST2_FINAL.zip` (environ 1,40 Mo décimal).
-  Copies et cinq entrées du ZIP contrôlées par SHA-256 et octets.
+  Copies et quatre entrées du ZIP contrôlées par SHA-256 et octets.
 - Archive LaTeX locale facultative `rapport_ECC_BERT_TFIDF_Overleaf_FINAL.zip` :
   19 sources, sans PDF ni auxiliaires. Les ZIP et copies de soumission restent ignorés par Git.
 
@@ -61,7 +61,7 @@ Les nouveaux scripts sont `report_phase4.py`, `build_ecc_report.py` et
 Les deux rapports Markdown, le README principal, le README des résultats CV,
 le certificat JSON, les dépendances de contrôle et les règles Git sont actualisés.
 
-État des changements avant publication (le présent bilan est également nouveau) :
+Inventaire archivé de la préparation initiale, avant publication du commit `41afcce` :
 
 ```text
  M .gitignore
@@ -180,7 +180,7 @@ restent des artefacts locaux ignorés, sans être inclus dans le rendu.
 - Audit complet du ZIP CV : trois folds TF-IDF, douze couples fold/époque BERT,
   affectations groupées, prédictions, métriques et agrégats vérifiés sans entraînement.
 - Classe ECC et logos identiques ; vingt pages relues visuellement, bibliographie résolue.
-- Paquet de cinq fichiers, intégrité ZIP et identité des copies vérifiées.
+- Paquet de quatre fichiers, intégrité ZIP et identité des copies vérifiées.
 - Liens Markdown locaux, inventaire Git, absence de poids/secret dans les fichiers
   candidats à publication et `git diff --check` contrôlés.
 
@@ -191,4 +191,4 @@ complet utilise les snapshots locaux ; ceux-ci ne font pas partie du rendu.
 
 Aucun problème bloquant connu pour la lecture et la soumission. Les limites
 scientifiques ci-dessus sont conservées explicitement. L'accès aux poids n'est
-pas requis pour lire les notebooks et le rapport. La publication Git reste à autoriser.
+pas requis pour lire les notebooks et le rapport. Le PDF, ses sources et le ZIP sont synchronisés ; les contrôles de disponibilité sur GitHub complètent les vérifications locales.

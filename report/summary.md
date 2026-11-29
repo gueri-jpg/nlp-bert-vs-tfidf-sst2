@@ -1,6 +1,6 @@
 # Comparaison scientifique finale — BERT vs TF-IDF sur SST-2
 
-> Rapport de phase 4 fondé exclusivement sur les prédictions et journaux réels. Aucun modèle n'a été réentraîné pour ce reporting. Les métriques du smoke test sont exclues.
+> Cette synthèse analyse les prédictions et historiques des expériences réalisées sur SST-2. Les métriques du smoke test sont exclues de la comparaison scientifique.
 
 ## 1. Objectif scientifique et dataset
 
@@ -118,7 +118,7 @@ Ces hypothèses décrivent des négations, concessions, idiomes, opinions mixtes
 - Probabilités d'époque 1 absentes, calibration non évaluée systématiquement, et indépendance entre phrases non garantie pour McNemar.
 - Les durées CPU/GPU et périmètres de chronométrage diffèrent ; aucun ratio de coût équitable n'est établi.
 
-## 9. Conclusion principale — sept lignes
+## 9. Conclusion principale
 
 Sur SST-2, TF-IDF + régression logistique constitue une référence lexicale solide, avec 80,50 % d'accuracy.  
 BERT atteint 92,55 % d'accuracy et 92,74 % de F1 positif après deux époques de fine-tuning supervisé.  
@@ -139,16 +139,15 @@ Les six fichiers BERT étaient fournis dans phase3_results.zip ; les copies déc
 
 # Complément final : réplication full, Frozen BERT et cinq phrases personnelles
 
-## 10. Réplication indépendante et Frozen BERT
+## 10. Réplication indépendante et BERT avec encodeur gelé
 
-Les 28 exports légers ont été réellement récupérés depuis le dossier Drive fourni et vérifiés par SHA-256.
-Les CSV de validation sont alignés par idx, texte et label, sans modèle chargé ni nouvelle inférence.
-Les deux runs ont terminé deux époques et 8 420 étapes, sur Tesla T4 en FP16.
-Leurs poids initiaux sont identiques selon les manifestes ; le poids de l'encodeur frozen reste inchangé,
-sa tête change, tandis que l'encodeur et la tête du full changent.
+Les deux configurations sont entraînées pendant deux époques et 8 420 étapes, sur Tesla T4 en FP16.
+L'évaluation utilise les mêmes identifiants, textes et labels de validation.
+Les paramètres initiaux sont identiques selon les manifestes ; l'encodeur gelé reste inchangé
+et seule sa tête est ajustée, tandis que l'encodeur et la tête du full sont adaptés.
 
-**Configuration exécutée : dropout encodeur frozen actif pendant l'apprentissage.**
-La variante préparatoire forçant eval n'a pas été exécutée. Full : LR 2e-5 ; tête frozen : LR 1e-3.
+**Le dropout de l'encodeur gelé reste actif pendant l'apprentissage.**
+Ces résultats ne décrivent pas une extraction déterministe en mode évaluation. Full : LR 2e-5 ; tête frozen : LR 1e-3.
 Leurs écarts ne sont pas attribuables exclusivement au gel. La dernière époque est imposée, sans sélection de meilleure époque.
 
 ## 11. Tableau des quatre configurations
@@ -167,6 +166,8 @@ Leurs écarts ne sont pas attribuables exclusivement au gel. La dernière époqu
 Écart full reproduit − frozen : **11,9266 points d'accuracy**, soit **104 erreurs de moins** ; **11,0171 points de F1**.
 La réplication full comporte deux erreurs de plus que le full historique (−0,2294 point d'accuracy).
 Le nombre de coefficients TF-IDF historique n'est pas disponible ; il n'est pas reconstitué par réentraînement.
+
+L'analyse appariée compte 674 succès communs et 40 erreurs communes : 131 exemples sont réussis uniquement par le full reproduit, contre 27 uniquement par frozen. Le test exact bilatéral de McNemar (exploratoire, p brute ≈ 1,3786 × 10⁻¹⁷) souligne cette asymétrie sur cette validation, sans isoler l'effet causal du gel. Les durées enregistrées, environ 824 s pour full et 210 s pour frozen (rapport d'environ 3,9), incluent évaluations et exports et ne constituent pas un benchmark strictement comparable.
 
 ## 12. Époques, confiance et coût
 
@@ -187,7 +188,7 @@ Les log-loss des CSV finaux sont 0,2961534695 et 0,4277857932 ; leurs écarts au
 environ 2,90e-5 et 4,09e-5, sont conservés sans correction arbitraire.
 Les durées murales incluant exports sont 823,6 s (full) et 209,9 s (frozen), pas un benchmark matériel isolé.
 
-## 13. Cinq phrases personnelles réellement évaluées
+## 13. Analyse qualitative de cinq phrases inédites
 
 Modèle : `sst2-bert-full-replication-seed42-v2`. Empreinte déclarée :
 `be012374f1c4fd953ed6d8f5eeeab2e7c390d6cea2d13dac0457b32add052a90`.
@@ -215,24 +216,21 @@ Les interprétations humaines ne sont pas des labels officiels. Aucun score de g
 ## 14. Limites
 
 Une seed, validation observée pendant le fine-tuning, aucun nouveau test indépendant, learning rates différents,
-dropout frozen réellement actif, analyses linguistiques illustratives et probabilités non garanties calibrées.
+dropout de l’encodeur gelé actif pendant l’apprentissage, analyses linguistiques illustratives et probabilités non garanties calibrées.
 Les scores CV à trois folds/quatre époques ne sont pas directement comparables aux validations officielles à deux époques.
 Les métadonnées et sorties Colab attestent les sauvegardes et rechargements ; les poids eux-mêmes n'ont pas été téléchargés pendant cet audit.
 
-## 15. Conclusion générale — sept lignes
+## 15. Conclusion générale
 
-TF-IDF atteint 80,50 % d'accuracy, contre 92,55 % pour le full historique.\
-Le full reproduit atteint 92,32 %, et le frozen 80,39 %.\
-Le MLM fournit des représentations contextuelles initiales à BERT.\
-La représentation de [CLS] alimente le pooler et la tête binaire.\
-Le fine-tuning supervisé adapte l'encodeur et la tête aux labels.\
-Les cinq phrases illustrent des limites de nuance, négation et ironie.\
-LR différents, une seed et validation observée limitent les conclusions.
+Sur SST-2, le fine-tuning complet de BERT atteint 92,55 % d'accuracy, contre 80,50 % pour TF-IDF. Le préentraînement MLM fournit des représentations contextuelles ; le token [CLS], via le pooler, alimente la tête de classification. Le fine-tuning supervisé ajuste ensuite l'encodeur et cette tête aux labels. La réplication atteint 92,32 %, contre 80,39 % pour l'encodeur gelé. Les analyses qualitatives révèlent des difficultés de négation, de nuance et d'ironie. Les LR différents, une seule seed et l'absence de test indépendant limitent les conclusions causales et leur généralisation.
 
 ## 16. Sources et reproductibilité
 
-Trois notebooks : principal historique, validation croisée, bonus exécuté.
-Les références scientifiques restent celles du rapport ECC et de sa bibliographie `sources_ecc/bibtex.bib`.
+La version scientifique de référence a été publiée sur `origin/main` au commit [`41afcce235ede045148ce8df2a37a608cec12738`](https://github.com/gueri-jpg/nlp-bert-vs-tfidf-sst2/commit/41afcce235ede045148ce8df2a37a608cec12738), vérifié localement et sur GitHub le 29 novembre 2026.
+
+Les trois notebooks décrivent l'expérience principale, la validation croisée et les études complémentaires.
+Les 28 exports des expériences complémentaires proviennent du dossier Drive et ont été vérifiés par SHA-256.
+Les références scientifiques sont celles du rapport ECC et de sa bibliographie `sources_ecc/bibtex.bib`.
 `python scripts/report_phase4.py --check` vérifie les 28 sources légères et tous les calculs sans modèle.
 `python scripts/report_cross_validation.py --check` vérifie le complément CV sans le relancer.
 Le PDF officiel est `rapport_final_BERT_vs_TFIDF_SST2.pdf`, compilé avec la classe et les logos ECC fournis.

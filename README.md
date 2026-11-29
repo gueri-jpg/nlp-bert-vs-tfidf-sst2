@@ -6,11 +6,11 @@
 |---|---|
 | [Notebook principal](notebooks/bert_vs_tfidf_sst2.ipynb) | Expérience historique BERT vs TF-IDF, sorties conservées, dix erreurs analysées |
 | [Rapport PDF définitif ECC](report/rapport_final_BERT_vs_TFIDF_SST2.pdf) | Synthèse scientifique, tableaux, figures, cinq phrases et limites |
-| [Notebook bonus exécuté](notebooks/bonus_frozen_bert.ipynb) | Frozen BERT, réplication full et cinq phrases personnelles réellement évaluées |
+| [Études complémentaires](notebooks/bonus_frozen_bert.ipynb) | BERT avec encodeur gelé, réplication full et analyse qualitative de cinq phrases inédites |
 | [Notebook de validation croisée](notebooks/experiments_cross_validation.ipynb) | Complément indépendant : trois folds groupés, quatre époques BERT |
 
-**Auteures :** Tiendrebeogo Baowendsom Arlette et RABO Gueriatou.
-**Encadrant :** Serge-Désiré ZOLA. Module 7 — Transformers et BERT.
+**Élèves :** Tiendrebeogo Baowendsom Arlette, RABO Gueriatou et Serge-Désiré ZOLA.
+Module 7 — Transformers et BERT.
 
 Le projet compare une représentation lexicale TF-IDF et une régression logistique
 à `bert-base-uncased`, adapté à la classification binaire du sentiment.
@@ -42,8 +42,8 @@ erreurs d'écart ; les résultats historiques ne sont ni remplacés ni réécrit
 - **Nouveaux runs :** Tesla T4, FP16 ; full à LR `2e-5`, tête frozen à `1e-3`.
   Les empreintes attestent les mêmes poids initiaux, un encodeur frozen inchangé
   et une tête entraînée. Le nombre de paramètres TF-IDF historique n'est pas inventé.
-- **Frozen réellement exécuté :** encodeur gelé mais **dropout actif au train**.
-  La correction préparatoire maintenant l'encodeur en `eval()` n'a pas été exécutée.
+- **BERT avec encodeur gelé :** **dropout actif pendant l'apprentissage**.
+  Les résultats ne décrivent pas une extraction déterministe en mode évaluation.
 - Les LR différents empêchent d'attribuer tout l'écart exclusivement au gel.
   Une seed, une validation observée et les analyses qualitatives ne démontrent
   ni causalité interne ni généralisation sur un test indépendant.
@@ -52,7 +52,7 @@ La hausse de validation loss est examinée avec accuracy/F1 et les erreurs
 confiantes ; elle ne prouve pas seule un surapprentissage. Les courbes de loss
 train sont des fenêtres de logs, non des moyennes d'époque.
 
-## Cinq phrases personnelles réellement évaluées
+## Analyse qualitative de cinq phrases inédites
 
 Le run **`sst2-bert-full-replication-seed42-v2`** a classé les cinq phrases
 préannotées : positif, négatif, opinion mixte, négation indirecte et ironie possible.
@@ -127,7 +127,7 @@ notebooks/          trois notebooks définitifs
 results/           références historiques, CV et phase 4 ; exports scientifiques
 report/            PDF officiel, sources ECC, analyses et figures
 scripts/           audits CPU, reporting, compilation ECC et assemblage
-submission/        trois notebooks, PDF officiel et notice
+submission/        trois notebooks et PDF officiel
 ```
 
 Le paquet final est `submission_BERT_vs_TFIDF_SST2_FINAL.zip`, sans poids,
