@@ -1,0 +1,18 @@
+{
+  "run_id": "sst2-bert-frozen-headlr1e-3-seed42-v1",
+  "epoch": 1.0,
+  "global_step": 4210,
+  "metrics": {
+    "eval_loss": 0.43448036909103394,
+    "eval_accuracy": 0.8084862385321101,
+    "eval_precision": 0.8693333333333333,
+    "eval_recall": 0.7342342342342343,
+    "eval_f1": 0.796092796092796,
+    "eval_log_loss": 0.43448698310067113,
+    "eval_runtime": 0.8123,
+    "eval_samples_per_second": 1073.43,
+    "eval_steps_per_second": 34.468,
+    "epoch": 1.0
+  },
+  "training_seconds_through_evaluation": 92.82529657300006
+}

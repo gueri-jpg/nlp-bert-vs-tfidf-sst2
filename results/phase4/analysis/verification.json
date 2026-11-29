@@ -1,0 +1,283 @@
+{
+  "status": "passed",
+  "source": "28 lightweight authenticated Drive HTTP downloads",
+  "drive_access_verified": true,
+  "files_verified": 28,
+  "n_validation": 872,
+  "new_runs_epochs": 2,
+  "new_runs_steps": 8420,
+  "full_minus_frozen_accuracy_pp": 11.926605504587151,
+  "frozen_encoder_dropout_during_training": "active; eval-only correction was not used",
+  "personal_predictions": 5,
+  "personal_model": "sst2-bert-full-replication-seed42-v2",
+  "no_models_loaded": true,
+  "no_training_or_inference": true,
+  "details": {
+    "full": {
+      "run_id": "sst2-bert-full-replication-seed42-v2",
+      "epochs": [
+        {
+          "run_id": "sst2-bert-full-replication-seed42-v2",
+          "epoch": 1.0,
+          "global_step": 4210,
+          "metrics": {
+            "eval_loss": 0.2773779630661011,
+            "eval_accuracy": 0.9220183486238532,
+            "eval_precision": 0.9272727272727272,
+            "eval_recall": 0.918918918918919,
+            "eval_f1": 0.9230769230769231,
+            "eval_log_loss": 0.2773610293638941,
+            "eval_runtime": 0.8457,
+            "eval_samples_per_second": 1031.043,
+            "eval_steps_per_second": 33.107,
+            "epoch": 1.0
+          },
+          "training_seconds_through_evaluation": 392.23591706499997
+        },
+        {
+          "run_id": "sst2-bert-full-replication-seed42-v2",
+          "epoch": 2.0,
+          "global_step": 8420,
+          "metrics": {
+            "eval_loss": 0.2961770296096802,
+            "eval_accuracy": 0.9231651376146789,
+            "eval_precision": 0.9161147902869757,
+            "eval_recall": 0.9346846846846847,
+            "eval_f1": 0.9253065774804905,
+            "eval_log_loss": 0.2961824497793309,
+            "eval_runtime": 0.8453,
+            "eval_samples_per_second": 1031.585,
+            "eval_steps_per_second": 33.124,
+            "epoch": 2.0
+          },
+          "training_seconds_through_evaluation": 792.4901962320002
+        }
+      ],
+      "final_metrics": {
+        "accuracy": 0.9231651376146789,
+        "precision": 0.9161147902869757,
+        "recall": 0.9346846846846847,
+        "f1": 0.9253065774804905,
+        "n_errors": 67,
+        "confusion_matrix": [
+          [
+            390,
+            38
+          ],
+          [
+            29,
+            415
+          ]
+        ],
+        "log_loss": 0.29615346953289734
+      },
+      "protocol": {
+        "schema": 1,
+        "plan": {
+          "model_name": "bert-base-uncased",
+          "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+          "mode": "full",
+          "seed": 42,
+          "data_seed": 42,
+          "num_labels": 2,
+          "num_train_epochs": 2,
+          "max_length": 64,
+          "per_device_train_batch_size": 16,
+          "per_device_eval_batch_size": 32,
+          "gradient_accumulation_steps": 1,
+          "learning_rate": 2e-05,
+          "optim": "adamw_torch",
+          "lr_scheduler_type": "linear",
+          "warmup_ratio": 0.0,
+          "warmup_steps": 0,
+          "weight_decay": 0.0,
+          "adam_beta1": 0.9,
+          "adam_beta2": 0.999,
+          "adam_epsilon": 1e-08,
+          "max_grad_norm": 1.0,
+          "logging_steps": 100,
+          "selection": "last_epoch_2_no_best_model_selection",
+          "frozen_encoder_dropout": "train_mode_active_as_in_full"
+        },
+        "versions": {
+          "torch": "2.15.0",
+          "transformers": "4.57.6",
+          "accelerate": "1.15.0",
+          "datasets": "4.8.5",
+          "tokenizers": "0.22.2",
+          "huggingface-hub": "0.36.2",
+          "safetensors": "0.8.0",
+          "numpy": "2.5.5",
+          "pandas": "2.3.3",
+          "scikit-learn": "1.7.2",
+          "python": "3.13.16",
+          "cuda_runtime": "13.2"
+        },
+        "fp16": true,
+        "gpu": "Tesla T4",
+        "world_size": 1,
+        "n_train": 67349,
+        "n_validation": 872,
+        "steps_per_epoch": 4210,
+        "expected_total_steps": 8420,
+        "dataset_fingerprints": {
+          "train": "e0f6962d602757cb",
+          "validation": "0e2b00033b48693f"
+        },
+        "dataset_sha256": {
+          "train": "9fa2f2c21fe065a8aa3dfc706b6c802d2cffa7309ed57ed22d0371b6bc59aa21",
+          "validation": "dd5ac3ff6d6b82764596848824822006276abcfb7401d6c44078d01f852cfce4"
+        },
+        "class_counts": {
+          "train": {
+            "0": 29780,
+            "1": 37569
+          },
+          "validation": {
+            "0": 428,
+            "1": 444
+          }
+        }
+      },
+      "reload_logits_max_abs_error": 0.0,
+      "model_weights_sha256_declared": "be012374f1c4fd953ed6d8f5eeeab2e7c390d6cea2d13dac0457b32add052a90",
+      "weights_downloaded_or_loaded_locally": false,
+      "encoder_hash_unchanged": false,
+      "training_seconds_including_export": 823.5656695809998,
+      "epoch2_eval_vs_final_csv_logloss_gap": 2.8980246433552015e-05
+    },
+    "frozen": {
+      "run_id": "sst2-bert-frozen-headlr1e-3-seed42-v1",
+      "epochs": [
+        {
+          "run_id": "sst2-bert-frozen-headlr1e-3-seed42-v1",
+          "epoch": 1.0,
+          "global_step": 4210,
+          "metrics": {
+            "eval_loss": 0.43448036909103394,
+            "eval_accuracy": 0.8084862385321101,
+            "eval_precision": 0.8693333333333333,
+            "eval_recall": 0.7342342342342343,
+            "eval_f1": 0.796092796092796,
+            "eval_log_loss": 0.43448698310067113,
+            "eval_runtime": 0.8123,
+            "eval_samples_per_second": 1073.43,
+            "eval_steps_per_second": 34.468,
+            "epoch": 1.0
+          },
+          "training_seconds_through_evaluation": 92.82529657300006
+        },
+        {
+          "run_id": "sst2-bert-frozen-headlr1e-3-seed42-v1",
+          "epoch": 2.0,
+          "global_step": 8420,
+          "metrics": {
+            "eval_loss": 0.42782825231552124,
+            "eval_accuracy": 0.8038990825688074,
+            "eval_precision": 0.7837837837837838,
+            "eval_recall": 0.8490990990990991,
+            "eval_f1": 0.8151351351351351,
+            "eval_log_loss": 0.4278267106399038,
+            "eval_runtime": 0.8239,
+            "eval_samples_per_second": 1058.345,
+            "eval_steps_per_second": 33.984,
+            "epoch": 2.0
+          },
+          "training_seconds_through_evaluation": 193.86686566900016
+        }
+      ],
+      "final_metrics": {
+        "accuracy": 0.8038990825688074,
+        "precision": 0.7837837837837838,
+        "recall": 0.8490990990990991,
+        "f1": 0.8151351351351351,
+        "n_errors": 171,
+        "confusion_matrix": [
+          [
+            324,
+            104
+          ],
+          [
+            67,
+            377
+          ]
+        ],
+        "log_loss": 0.42778579323851845
+      },
+      "protocol": {
+        "schema": 1,
+        "plan": {
+          "model_name": "bert-base-uncased",
+          "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+          "mode": "frozen",
+          "seed": 42,
+          "data_seed": 42,
+          "num_labels": 2,
+          "num_train_epochs": 2,
+          "max_length": 64,
+          "per_device_train_batch_size": 16,
+          "per_device_eval_batch_size": 32,
+          "gradient_accumulation_steps": 1,
+          "learning_rate": 0.001,
+          "optim": "adamw_torch",
+          "lr_scheduler_type": "linear",
+          "warmup_ratio": 0.0,
+          "warmup_steps": 0,
+          "weight_decay": 0.0,
+          "adam_beta1": 0.9,
+          "adam_beta2": 0.999,
+          "adam_epsilon": 1e-08,
+          "max_grad_norm": 1.0,
+          "logging_steps": 100,
+          "selection": "last_epoch_2_no_best_model_selection",
+          "frozen_encoder_dropout": "train_mode_active_as_in_full"
+        },
+        "versions": {
+          "torch": "2.15.0",
+          "transformers": "4.57.6",
+          "accelerate": "1.15.0",
+          "datasets": "4.8.5",
+          "tokenizers": "0.22.2",
+          "huggingface-hub": "0.36.2",
+          "safetensors": "0.8.0",
+          "numpy": "2.5.5",
+          "pandas": "2.3.3",
+          "scikit-learn": "1.7.2",
+          "python": "3.13.16",
+          "cuda_runtime": "13.2"
+        },
+        "fp16": true,
+        "gpu": "Tesla T4",
+        "world_size": 1,
+        "n_train": 67349,
+        "n_validation": 872,
+        "steps_per_epoch": 4210,
+        "expected_total_steps": 8420,
+        "dataset_fingerprints": {
+          "train": "e0f6962d602757cb",
+          "validation": "0e2b00033b48693f"
+        },
+        "dataset_sha256": {
+          "train": "9fa2f2c21fe065a8aa3dfc706b6c802d2cffa7309ed57ed22d0371b6bc59aa21",
+          "validation": "dd5ac3ff6d6b82764596848824822006276abcfb7401d6c44078d01f852cfce4"
+        },
+        "class_counts": {
+          "train": {
+            "0": 29780,
+            "1": 37569
+          },
+          "validation": {
+            "0": 428,
+            "1": 444
+          }
+        }
+      },
+      "reload_logits_max_abs_error": 0.0,
+      "model_weights_sha256_declared": "24e7e65ebacfc3cd67e57070e0b4523db0fbd0e595361f341221286f34967a18",
+      "weights_downloaded_or_loaded_locally": false,
+      "encoder_hash_unchanged": true,
+      "training_seconds_including_export": 209.94468146300005,
+      "epoch2_eval_vs_final_csv_logloss_gap": 4.0917401385343055e-05
+    }
+  }
+}

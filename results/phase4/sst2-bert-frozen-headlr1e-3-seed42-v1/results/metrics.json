@@ -1,0 +1,35 @@
+{
+  "run_id": "sst2-bert-frozen-headlr1e-3-seed42-v1",
+  "mode": "frozen",
+  "epoch": 2,
+  "global_step": 8420,
+  "parameter_counts": {
+    "total": 109483778,
+    "trainable": 1538,
+    "trainable_names": [
+      "classifier.weight",
+      "classifier.bias"
+    ]
+  },
+  "metrics": {
+    "accuracy": 0.8038990825688074,
+    "precision": 0.7837837837837838,
+    "recall": 0.8490990990990991,
+    "f1": 0.8151351351351351,
+    "n_errors": 171,
+    "n_examples": 872,
+    "log_loss": 0.42778579323851845,
+    "confusion_matrix": [
+      [
+        324,
+        104
+      ],
+      [
+        67,
+        377
+      ]
+    ]
+  },
+  "weights_sha256": "24e7e65ebacfc3cd67e57070e0b4523db0fbd0e595361f341221286f34967a18",
+  "selection": "last_epoch_2"
+}

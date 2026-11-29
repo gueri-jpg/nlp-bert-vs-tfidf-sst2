@@ -1,59 +1,505 @@
 {
   "status": "passed",
-  "pdf": "report/rapport_final_BERT_vs_TFIDF_SST2.pdf",
-  "pdf_pages": 14,
-  "pdf_sha256": "875ac65a7abb74659883a0124ae6aae8d1773e561e29ccee8e69f063b73bb137",
-  "pdf_origin": "User-supplied LaTeX PDF, copied byte-identically from submission/rapport_ECC_BERT_TFIDF_apercu.pdf",
-  "pdf_tex_source_included": false,
-  "pdf_scientific_figure_pixels_match_sources": true,
-  "notebooks_valid": true,
-  "notebooks_unchanged_since_validation": true,
-  "historical_69_cell_outputs_preserved": true,
-  "historical_scientific_files_unchanged": 103,
-  "lightweight_cv_sources_byte_identical": 62,
-  "primary_metrics": {
-    "TF-IDF": {
+  "notebooks": {
+    "bert_vs_tfidf_sst2.ipynb": {
+      "cells": 71,
+      "sha256": "a5578b848c8c856df74cc897ee6b1408e7589bca2086064898e73c34f7145db5",
+      "syntax": "passed",
+      "training_disabled": true
+    },
+    "bonus_frozen_bert.ipynb": {
+      "cells": 36,
+      "sha256": "eda1e432300b328c8f5857315a29e180dd42834df8acfbe1b798e37eec5cd4b7",
+      "syntax": "passed",
+      "training_disabled": true
+    },
+    "experiments_cross_validation.ipynb": {
+      "cells": 19,
+      "sha256": "e68ae02097c35c26890b75c9b8604f089265b6700e2602ea344e85f498f7767a",
+      "syntax": "passed",
+      "training_disabled": true
+    }
+  },
+  "historical_preservation": {
+    "local_snapshot_available": true,
+    "unchanged_scientific_files": 93,
+    "main_original_outputs_preserved_cells": 71,
+    "bonus_original_outputs_preserved_cells": 31,
+    "main_only_changed_source_cell": 70,
+    "archive_directory": "C:\\Users\\PAVILION\\Downloads\\nlp-bert-vs-tfidf-sst2_archive_20261129_49b4f3"
+  },
+  "phase4_verification": {
+    "status": "passed",
+    "source": "28 lightweight authenticated Drive HTTP downloads",
+    "drive_access_verified": true,
+    "files_verified": 28,
+    "n_validation": 872,
+    "new_runs_epochs": 2,
+    "new_runs_steps": 8420,
+    "full_minus_frozen_accuracy_pp": 11.926605504587151,
+    "frozen_encoder_dropout_during_training": "active; eval-only correction was not used",
+    "personal_predictions": 5,
+    "personal_model": "sst2-bert-full-replication-seed42-v2",
+    "no_models_loaded": true,
+    "no_training_or_inference": true,
+    "details": {
+      "full": {
+        "run_id": "sst2-bert-full-replication-seed42-v2",
+        "epochs": [
+          {
+            "run_id": "sst2-bert-full-replication-seed42-v2",
+            "epoch": 1.0,
+            "global_step": 4210,
+            "metrics": {
+              "eval_loss": 0.2773779630661011,
+              "eval_accuracy": 0.9220183486238532,
+              "eval_precision": 0.9272727272727272,
+              "eval_recall": 0.918918918918919,
+              "eval_f1": 0.9230769230769231,
+              "eval_log_loss": 0.2773610293638941,
+              "eval_runtime": 0.8457,
+              "eval_samples_per_second": 1031.043,
+              "eval_steps_per_second": 33.107,
+              "epoch": 1.0
+            },
+            "training_seconds_through_evaluation": 392.23591706499997
+          },
+          {
+            "run_id": "sst2-bert-full-replication-seed42-v2",
+            "epoch": 2.0,
+            "global_step": 8420,
+            "metrics": {
+              "eval_loss": 0.2961770296096802,
+              "eval_accuracy": 0.9231651376146789,
+              "eval_precision": 0.9161147902869757,
+              "eval_recall": 0.9346846846846847,
+              "eval_f1": 0.9253065774804905,
+              "eval_log_loss": 0.2961824497793309,
+              "eval_runtime": 0.8453,
+              "eval_samples_per_second": 1031.585,
+              "eval_steps_per_second": 33.124,
+              "epoch": 2.0
+            },
+            "training_seconds_through_evaluation": 792.4901962320002
+          }
+        ],
+        "final_metrics": {
+          "accuracy": 0.9231651376146789,
+          "precision": 0.9161147902869757,
+          "recall": 0.9346846846846847,
+          "f1": 0.9253065774804905,
+          "n_errors": 67,
+          "confusion_matrix": [
+            [
+              390,
+              38
+            ],
+            [
+              29,
+              415
+            ]
+          ],
+          "log_loss": 0.29615346953289734
+        },
+        "protocol": {
+          "schema": 1,
+          "plan": {
+            "model_name": "bert-base-uncased",
+            "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+            "mode": "full",
+            "seed": 42,
+            "data_seed": 42,
+            "num_labels": 2,
+            "num_train_epochs": 2,
+            "max_length": 64,
+            "per_device_train_batch_size": 16,
+            "per_device_eval_batch_size": 32,
+            "gradient_accumulation_steps": 1,
+            "learning_rate": 2e-05,
+            "optim": "adamw_torch",
+            "lr_scheduler_type": "linear",
+            "warmup_ratio": 0.0,
+            "warmup_steps": 0,
+            "weight_decay": 0.0,
+            "adam_beta1": 0.9,
+            "adam_beta2": 0.999,
+            "adam_epsilon": 1e-08,
+            "max_grad_norm": 1.0,
+            "logging_steps": 100,
+            "selection": "last_epoch_2_no_best_model_selection",
+            "frozen_encoder_dropout": "train_mode_active_as_in_full"
+          },
+          "versions": {
+            "torch": "2.15.0",
+            "transformers": "4.57.6",
+            "accelerate": "1.15.0",
+            "datasets": "4.8.5",
+            "tokenizers": "0.22.2",
+            "huggingface-hub": "0.36.2",
+            "safetensors": "0.8.0",
+            "numpy": "2.5.5",
+            "pandas": "2.3.3",
+            "scikit-learn": "1.7.2",
+            "python": "3.13.16",
+            "cuda_runtime": "13.2"
+          },
+          "fp16": true,
+          "gpu": "Tesla T4",
+          "world_size": 1,
+          "n_train": 67349,
+          "n_validation": 872,
+          "steps_per_epoch": 4210,
+          "expected_total_steps": 8420,
+          "dataset_fingerprints": {
+            "train": "e0f6962d602757cb",
+            "validation": "0e2b00033b48693f"
+          },
+          "dataset_sha256": {
+            "train": "9fa2f2c21fe065a8aa3dfc706b6c802d2cffa7309ed57ed22d0371b6bc59aa21",
+            "validation": "dd5ac3ff6d6b82764596848824822006276abcfb7401d6c44078d01f852cfce4"
+          },
+          "class_counts": {
+            "train": {
+              "0": 29780,
+              "1": 37569
+            },
+            "validation": {
+              "0": 428,
+              "1": 444
+            }
+          }
+        },
+        "reload_logits_max_abs_error": 0.0,
+        "model_weights_sha256_declared": "be012374f1c4fd953ed6d8f5eeeab2e7c390d6cea2d13dac0457b32add052a90",
+        "weights_downloaded_or_loaded_locally": false,
+        "encoder_hash_unchanged": false,
+        "training_seconds_including_export": 823.5656695809998,
+        "epoch2_eval_vs_final_csv_logloss_gap": 2.8980246433552015e-05
+      },
+      "frozen": {
+        "run_id": "sst2-bert-frozen-headlr1e-3-seed42-v1",
+        "epochs": [
+          {
+            "run_id": "sst2-bert-frozen-headlr1e-3-seed42-v1",
+            "epoch": 1.0,
+            "global_step": 4210,
+            "metrics": {
+              "eval_loss": 0.43448036909103394,
+              "eval_accuracy": 0.8084862385321101,
+              "eval_precision": 0.8693333333333333,
+              "eval_recall": 0.7342342342342343,
+              "eval_f1": 0.796092796092796,
+              "eval_log_loss": 0.43448698310067113,
+              "eval_runtime": 0.8123,
+              "eval_samples_per_second": 1073.43,
+              "eval_steps_per_second": 34.468,
+              "epoch": 1.0
+            },
+            "training_seconds_through_evaluation": 92.82529657300006
+          },
+          {
+            "run_id": "sst2-bert-frozen-headlr1e-3-seed42-v1",
+            "epoch": 2.0,
+            "global_step": 8420,
+            "metrics": {
+              "eval_loss": 0.42782825231552124,
+              "eval_accuracy": 0.8038990825688074,
+              "eval_precision": 0.7837837837837838,
+              "eval_recall": 0.8490990990990991,
+              "eval_f1": 0.8151351351351351,
+              "eval_log_loss": 0.4278267106399038,
+              "eval_runtime": 0.8239,
+              "eval_samples_per_second": 1058.345,
+              "eval_steps_per_second": 33.984,
+              "epoch": 2.0
+            },
+            "training_seconds_through_evaluation": 193.86686566900016
+          }
+        ],
+        "final_metrics": {
+          "accuracy": 0.8038990825688074,
+          "precision": 0.7837837837837838,
+          "recall": 0.8490990990990991,
+          "f1": 0.8151351351351351,
+          "n_errors": 171,
+          "confusion_matrix": [
+            [
+              324,
+              104
+            ],
+            [
+              67,
+              377
+            ]
+          ],
+          "log_loss": 0.42778579323851845
+        },
+        "protocol": {
+          "schema": 1,
+          "plan": {
+            "model_name": "bert-base-uncased",
+            "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+            "mode": "frozen",
+            "seed": 42,
+            "data_seed": 42,
+            "num_labels": 2,
+            "num_train_epochs": 2,
+            "max_length": 64,
+            "per_device_train_batch_size": 16,
+            "per_device_eval_batch_size": 32,
+            "gradient_accumulation_steps": 1,
+            "learning_rate": 0.001,
+            "optim": "adamw_torch",
+            "lr_scheduler_type": "linear",
+            "warmup_ratio": 0.0,
+            "warmup_steps": 0,
+            "weight_decay": 0.0,
+            "adam_beta1": 0.9,
+            "adam_beta2": 0.999,
+            "adam_epsilon": 1e-08,
+            "max_grad_norm": 1.0,
+            "logging_steps": 100,
+            "selection": "last_epoch_2_no_best_model_selection",
+            "frozen_encoder_dropout": "train_mode_active_as_in_full"
+          },
+          "versions": {
+            "torch": "2.15.0",
+            "transformers": "4.57.6",
+            "accelerate": "1.15.0",
+            "datasets": "4.8.5",
+            "tokenizers": "0.22.2",
+            "huggingface-hub": "0.36.2",
+            "safetensors": "0.8.0",
+            "numpy": "2.5.5",
+            "pandas": "2.3.3",
+            "scikit-learn": "1.7.2",
+            "python": "3.13.16",
+            "cuda_runtime": "13.2"
+          },
+          "fp16": true,
+          "gpu": "Tesla T4",
+          "world_size": 1,
+          "n_train": 67349,
+          "n_validation": 872,
+          "steps_per_epoch": 4210,
+          "expected_total_steps": 8420,
+          "dataset_fingerprints": {
+            "train": "e0f6962d602757cb",
+            "validation": "0e2b00033b48693f"
+          },
+          "dataset_sha256": {
+            "train": "9fa2f2c21fe065a8aa3dfc706b6c802d2cffa7309ed57ed22d0371b6bc59aa21",
+            "validation": "dd5ac3ff6d6b82764596848824822006276abcfb7401d6c44078d01f852cfce4"
+          },
+          "class_counts": {
+            "train": {
+              "0": 29780,
+              "1": 37569
+            },
+            "validation": {
+              "0": 428,
+              "1": 444
+            }
+          }
+        },
+        "reload_logits_max_abs_error": 0.0,
+        "model_weights_sha256_declared": "24e7e65ebacfc3cd67e57070e0b4523db0fbd0e595361f341221286f34967a18",
+        "weights_downloaded_or_loaded_locally": false,
+        "encoder_hash_unchanged": true,
+        "training_seconds_including_export": 209.94468146300005,
+        "epoch2_eval_vs_final_csv_logloss_gap": 4.0917401385343055e-05
+      }
+    }
+  },
+  "personal_predictions": 5,
+  "four_configurations": [
+    {
+      "configuration": "TF-IDF historique",
+      "run_id": "tfidf_reference_ecb4c82",
+      "trainable_parameters": null,
+      "epochs": null,
       "accuracy": 0.805045871559633,
       "precision": 0.7830578512396694,
       "recall": 0.8536036036036037,
       "f1": 0.8168103448275862,
-      "n_errors": 170
+      "n_errors": 170,
+      "log_loss": null
     },
-    "BERT": {
+    {
+      "configuration": "BERT full historique",
+      "run_id": "sst2-bert-seed42-v1",
+      "trainable_parameters": 109483778.0,
+      "epochs": 2.0,
       "accuracy": 0.9254587155963303,
       "precision": 0.9201773835920177,
       "recall": 0.9346846846846847,
       "f1": 0.9273743016759777,
-      "n_errors": 65
-    }
-  },
-  "paired_predictions": {
-    "both_correct": 671,
-    "both_wrong": 34,
-    "bert_only_correct": 136,
-    "tfidf_only_correct": 31
-  },
-  "personal_inference": "prepared_not_executed_missing_finetuned_weights",
-  "submission_files": {
-    "bert_vs_tfidf_sst2.ipynb": {
-      "bytes": 1119547,
-      "sha256": "78c8647eb56e89a830da0b3338f73612ac4f66637cf1ee73d4274373961211d3"
+      "n_errors": 65,
+      "log_loss": null
     },
-    "experiments_cross_validation.ipynb": {
-      "bytes": 316364,
-      "sha256": "e68ae02097c35c26890b75c9b8604f089265b6700e2602ea344e85f498f7767a"
+    {
+      "configuration": "BERT full reproduit",
+      "run_id": "sst2-bert-full-replication-seed42-v2",
+      "trainable_parameters": 109483778.0,
+      "epochs": 2.0,
+      "accuracy": 0.9231651376146789,
+      "precision": 0.9161147902869757,
+      "recall": 0.9346846846846847,
+      "f1": 0.9253065774804905,
+      "n_errors": 67,
+      "log_loss": 0.29615346953289734
     },
-    "rapport_ECC_BERT_TFIDF_apercu.pdf": {
-      "bytes": 1139258,
-      "sha256": "875ac65a7abb74659883a0124ae6aae8d1773e561e29ccee8e69f063b73bb137"
+    {
+      "configuration": "Frozen BERT",
+      "run_id": "sst2-bert-frozen-headlr1e-3-seed42-v1",
+      "trainable_parameters": 1538.0,
+      "epochs": 2.0,
+      "accuracy": 0.8038990825688074,
+      "precision": 0.7837837837837838,
+      "recall": 0.8490990990990991,
+      "f1": 0.8151351351351351,
+      "n_errors": 171,
+      "log_loss": 0.42778579323851845
     }
+  ],
+  "pdf": {
+    "file": "report/rapport_final_BERT_vs_TFIDF_SST2.pdf",
+    "pages": 20,
+    "sha256": "5649d52660ec16c4290ac8c17e8227896c9812d233dc522a0223cb8bf42a9faf",
+    "origin": "Sources ECC utilisateur actualisées, compilées avec Tectonic 0.17.0",
+    "original_class_and_logos_verified": [
+      "rapportECC.cls",
+      "logos/ECC.png",
+      "logos/ECC2.jpg",
+      "logos/ECC_1.png",
+      "logos/Logo_ECC.jpg",
+      "logos/centrale.png"
+    ],
+    "visual_review": "20 pages inspected locally"
   },
-  "zip_entries": 3,
-  "zip_integrity": "passed",
-  "zip_excluded_from_publication": true,
-  "missing_markdown_links": [],
-  "secret_pattern_matches": [],
+  "submission": {
+    "status": "passed",
+    "files": {
+      "README_SOUMISSION.md": {
+        "bytes": 2408,
+        "sha256": "bb5eda1b421c87cab070465fe525b9e6cf4b2de4b7ba9c91dd64068cf99b3739"
+      },
+      "bert_vs_tfidf_sst2.ipynb": {
+        "bytes": 1119931,
+        "sha256": "a5578b848c8c856df74cc897ee6b1408e7589bca2086064898e73c34f7145db5"
+      },
+      "bonus_frozen_bert.ipynb": {
+        "bytes": 202697,
+        "sha256": "eda1e432300b328c8f5857315a29e180dd42834df8acfbe1b798e37eec5cd4b7"
+      },
+      "experiments_cross_validation.ipynb": {
+        "bytes": 316364,
+        "sha256": "e68ae02097c35c26890b75c9b8604f089265b6700e2602ea344e85f498f7767a"
+      },
+      "rapport_final_BERT_vs_TFIDF_SST2.pdf": {
+        "bytes": 912283,
+        "sha256": "5649d52660ec16c4290ac8c17e8227896c9812d233dc522a0223cb8bf42a9faf"
+      }
+    },
+    "zip": "submission_BERT_vs_TFIDF_SST2_FINAL.zip",
+    "zip_bytes": 1401104,
+    "zip_sha256": "b0aa67299c0e470499c999771464284ea849f46464d45afa52d15394d3f09758",
+    "entries": 5,
+    "email_sent": false
+  },
+  "git": {
+    "candidate_files": 165,
+    "markdown_links": "passed",
+    "diff_check": "passed",
+    "large_models_or_secrets_detected": false,
+    "ignored_artifacts_verified": [
+      ".cache/final_delivery/bonus_original.ipynb",
+      "submission/README_SOUMISSION.md",
+      "submission_BERT_vs_TFIDF_SST2_FINAL.zip",
+      "model.safetensors",
+      "pytorch_model.bin"
+    ],
+    "branch": "main",
+    "head": "f8127ca6f8173146c162b25d46618304677fa518",
+    "status": [
+      "AM .gitattributes",
+      "M  .gitignore",
+      "M  README.md",
+      "MM notebooks/bert_vs_tfidf_sst2.ipynb",
+      "AM notebooks/bonus_frozen_bert.ipynb",
+      "A  report/figures/phase4/four_configurations.png",
+      "A  report/figures/phase4/new_runs_confusion_matrices.png",
+      "A  report/figures/phase4/new_runs_training.png",
+      "A  report/finalisation_livrables.md",
+      "M  report/rapport_final_BERT_vs_TFIDF_SST2.md",
+      "M  report/rapport_final_BERT_vs_TFIDF_SST2.pdf",
+      "A  report/sources_ecc/README_OVERLEAF.md",
+      "A  report/sources_ecc/bibtex.bib",
+      "A  report/sources_ecc/figures/confidence_distribution.png",
+      "A  report/sources_ecc/figures/confusion_matrices.png",
+      "A  report/sources_ecc/figures/cv_accuracy_f1.png",
+      "A  report/sources_ecc/figures/cv_calibration.png",
+      "A  report/sources_ecc/figures/paired_outcomes.png",
+      "A  report/sources_ecc/figures/performance_comparison.png",
+      "A  report/sources_ecc/figures/phase4_confusion_matrices.png",
+      "A  report/sources_ecc/figures/phase4_four_configurations.png",
+      "A  report/sources_ecc/figures/phase4_training.png",
+      "A  report/sources_ecc/figures/training_curves.png",
+      "A  report/sources_ecc/logos/ECC.png",
+      "A  report/sources_ecc/logos/ECC2.jpg",
+      "A  report/sources_ecc/logos/ECC_1.png",
+      "A  report/sources_ecc/logos/Logo_ECC.jpg",
+      "A  report/sources_ecc/logos/centrale.png",
+      "A  report/sources_ecc/main.tex",
+      "A  report/sources_ecc/rapportECC.cls",
+      "M  report/submission_checks.json",
+      "M  report/summary.md",
+      "M  requirements.txt",
+      "M  results/experiments/README.md",
+      "A  results/phase4/README.md",
+      "A  results/phase4/analysis/confidence_summary.csv",
+      "A  results/phase4/analysis/four_configurations.csv",
+      "A  results/phase4/analysis/paired_comparisons.csv",
+      "A  results/phase4/analysis/verification.json",
+      "A  results/phase4/drive_access_manifest.json",
+      "A  results/phase4/sst2-bert-frozen-headlr1e-3-seed42-v1/final_model/config.json",
+      "A  results/phase4/sst2-bert-frozen-headlr1e-3-seed42-v1/final_model/provenance.json",
+      "A  results/phase4/sst2-bert-frozen-headlr1e-3-seed42-v1/final_model/trainer_state.json",
+      "A  results/phase4/sst2-bert-frozen-headlr1e-3-seed42-v1/final_model/training_arguments.json",
+      "A  results/phase4/sst2-bert-frozen-headlr1e-3-seed42-v1/results/confusion_matrix.png",
+      "A  results/phase4/sst2-bert-frozen-headlr1e-3-seed42-v1/results/epoch_1_metrics.json",
+      "A  results/phase4/sst2-bert-frozen-headlr1e-3-seed42-v1/results/epoch_2_metrics.json",
+      "A  results/phase4/sst2-bert-frozen-headlr1e-3-seed42-v1/results/metrics.json",
+      "A  results/phase4/sst2-bert-frozen-headlr1e-3-seed42-v1/results/training_aggregate.json",
+      "A  results/phase4/sst2-bert-frozen-headlr1e-3-seed42-v1/results/training_history.csv",
+      "A  results/phase4/sst2-bert-frozen-headlr1e-3-seed42-v1/results/validation_export_check.json",
+      "A  results/phase4/sst2-bert-frozen-headlr1e-3-seed42-v1/results/validation_predictions.csv",
+      "A  results/phase4/sst2-bert-frozen-headlr1e-3-seed42-v1/run_manifest.json",
+      "A  results/phase4/sst2-bert-full-replication-seed42-v2/final_model/config.json",
+      "A  results/phase4/sst2-bert-full-replication-seed42-v2/final_model/provenance.json",
+      "A  results/phase4/sst2-bert-full-replication-seed42-v2/final_model/trainer_state.json",
+      "A  results/phase4/sst2-bert-full-replication-seed42-v2/final_model/training_arguments.json",
+      "A  results/phase4/sst2-bert-full-replication-seed42-v2/results/confusion_matrix.png",
+      "A  results/phase4/sst2-bert-full-replication-seed42-v2/results/epoch_1_metrics.json",
+      "A  results/phase4/sst2-bert-full-replication-seed42-v2/results/epoch_2_metrics.json",
+      "A  results/phase4/sst2-bert-full-replication-seed42-v2/results/metrics.json",
+      "A  results/phase4/sst2-bert-full-replication-seed42-v2/results/personal_predictions.csv",
+      "A  results/phase4/sst2-bert-full-replication-seed42-v2/results/personal_predictions.md",
+      "A  results/phase4/sst2-bert-full-replication-seed42-v2/results/training_aggregate.json",
+      "A  results/phase4/sst2-bert-full-replication-seed42-v2/results/training_history.csv",
+      "A  results/phase4/sst2-bert-full-replication-seed42-v2/results/validation_export_check.json",
+      "A  results/phase4/sst2-bert-full-replication-seed42-v2/results/validation_predictions.csv",
+      "A  results/phase4/sst2-bert-full-replication-seed42-v2/run_manifest.json",
+      "A  scripts/build_ecc_report.py",
+      "D  scripts/build_final_report.py",
+      "A  scripts/check_final_delivery.py",
+      "M  scripts/prepare_submission.py",
+      "A  scripts/report_phase4.py"
+    ],
+    "commit_or_push_performed": false
+  },
+  "models_loaded": false,
   "training_launched": false,
-  "email_sent": false,
-  "full_notebook_execution_performed": false
+  "inference_launched": false,
+  "email_sent": false
 }

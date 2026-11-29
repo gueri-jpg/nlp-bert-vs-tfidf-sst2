@@ -1,0 +1,8 @@
+{
+  "train_runtime": 197.9657,
+  "train_samples_per_second": 680.411,
+  "train_steps_per_second": 42.533,
+  "total_flos": 2436811775325900.0,
+  "train_loss": 0.50981098682467,
+  "epoch": 2.0
+}

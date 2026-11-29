@@ -1,4 +1,4 @@
-# Phases 1 et 2 ; Python 3.11 à 3.13 recommandé.
+# Projet NLP ; Python 3.11 à 3.13 recommandé.
 # Les versions effectivement utilisées sont affichées et exportées par le notebook.
 numpy>=1.26,<3
 pandas>=2.2,<3
@@ -13,3 +13,7 @@ transformers>=4.57,<5
 accelerate>=1.6,<2
 safetensors>=0.4.3,<1
 psutil>=5.9,<8
+
+# Contrôles CPU des notebooks et du rapport final (aucun modèle chargé).
+nbformat>=5.10,<6
+PyMuPDF>=1.24,<2

@@ -1,185 +1,138 @@
 # NLP — BERT vs TF-IDF sur SST-2
 
-## Livrables pour le professeur
+## Commencer ici — Livrables du projet
 
-| Livrable | Fichier | Consultation |
-|---|---|---|
-| Code BERT et expériences exécutées | [Notebook principal](notebooks/bert_vs_tfidf_sst2.ipynb) | 71 cellules ; sorties historiques conservées |
-| Reporting des performances et comparaison TF-IDF/BERT | [Rapport PDF final](report/rapport_final_BERT_vs_TFIDF_SST2.pdf) | Version mise en forme fournie par l'auteur : 14 pages, tableaux, figures et limites |
-| Référence scientifique détaillée | [Rapport Markdown principal](report/summary.md) | Résultats officiels sur 872 exemples |
-| Étude facultative indépendante | [Notebook de validation croisée](notebooks/experiments_cross_validation.ipynb) | Trois folds groupés, quatre époques BERT par fold |
-| Analyse du complément | [Rapport de validation croisée](report/cross_validation_analysis.md) | Stabilité, losses, confiance et calibration |
+| Livrable | Contenu |
+|---|---|
+| [Notebook principal](notebooks/bert_vs_tfidf_sst2.ipynb) | Expérience historique BERT vs TF-IDF, sorties conservées, dix erreurs analysées |
+| [Rapport PDF définitif ECC](report/rapport_final_BERT_vs_TFIDF_SST2.pdf) | Synthèse scientifique, tableaux, figures, cinq phrases et limites |
+| [Notebook bonus exécuté](notebooks/bonus_frozen_bert.ipynb) | Frozen BERT, réplication full et cinq phrases personnelles réellement évaluées |
+| [Notebook de validation croisée](notebooks/experiments_cross_validation.ipynb) | Complément indépendant : trois folds groupés, quatre époques BERT |
 
-Projet universitaire du **module 7 : Transformers et BERT**, consacré à la
-classification binaire du sentiment sur SST-2. Les trois livrables demandés par
-le professeur sont couverts par le notebook principal et le PDF : code BERT,
-reporting des performances et comparaison avec TF-IDF + régression logistique.
-Le dépôt apporte les exports et les sources de reproductibilité.
+**Auteures :** Tiendrebeogo Baowendsom Arlette et RABO Gueriatou.
+**Encadrant :** Serge-Désiré ZOLA. Module 7 — Transformers et BERT.
 
-**Échéance annoncée : 29 novembre 2026 à 23h55.** Le dossier `submission/` et
-l'archive locale `submission_BERT_vs_TFIDF_SST2.zip` préparent l'envoi par e-mail.
-Les livrables scientifiques finalisés sont disponibles dans ce dépôt.
-Aucun envoi d'e-mail n'est automatisé.
+Le projet compare une représentation lexicale TF-IDF et une régression logistique
+à `bert-base-uncased`, adapté à la classification binaire du sentiment.
+SST-2 officiel : **67 349 exemples de train**, **872 de validation**,
+`0 = négatif`, `1 = positif`. Le test officiel n'est pas utilisé.
 
-## Résultats principaux — validation officielle
+## Résultats sur la même validation officielle
 
-| Mesure | TF-IDF + LR | BERT | Écart BERT − TF-IDF |
-|---|---:|---:|---:|
-| Accuracy | 80,50 % | 92,55 % | +12,04 pp |
-| Précision positive | 78,31 % | 92,02 % | +13,71 pp |
-| Rappel positif | 85,36 % | 93,47 % | +8,11 pp |
-| F1 positif | 81,68 % | 92,74 % | +11,06 pp |
-| Erreurs | 170 | 65 | −105 |
+| Configuration | Accuracy | F1 positif | Erreurs / 872 | Paramètres entraînables | Époques BERT |
+|---|---:|---:|---:|---:|---:|
+| TF-IDF + LR historique | 80,50 % | 81,68 % | 170 | Non exporté | — |
+| BERT full historique | 92,55 % | 92,74 % | 65 | 109 483 778 | 2 |
+| BERT full reproduit | 92,32 % | 92,53 % | 67 | 109 483 778 | 2 |
+| Frozen BERT | 80,39 % | 81,51 % | 171 | 1 538 | 2 |
 
-Écarts calculés avant arrondi, classe positive **1**. Sur les mêmes 872 exemples :
-**671 succès communs**, **34 erreurs communes**, **136 succès exclusifs de BERT**
-et **31 de TF-IDF**. McNemar exact bilatéral : **p ≈ 6,883 × 10⁻¹⁷**, sur 167
-paires discordantes. Ce résultat concerne les erreurs appariées ; il ne démontre
-pas un mécanisme causal et ne mesure pas la variabilité entre seeds.
+Les chiffres sont recalculés depuis les CSV réels. Le full reproduit dépasse le
+frozen de **11,93 points d'accuracy** et commet **104 erreurs de moins**.
+Le principal et sa réplication sont deux entraînements indépendants, avec deux
+erreurs d'écart ; les résultats historiques ne sont ni remplacés ni réécrits.
 
-Les cinq figures principales sont dans [report/figures/](report/figures/).
-Les dix erreurs réelles analysées sont **205, 411, 580, 724, 770, 93, 112, 172,
-183 et 728**. Les interprétations linguistiques sont des hypothèses, et la
-conclusion principale relie les résultats au MLM, à `[CLS]` et au fine-tuning.
+## Protocole et limites
 
-## Données et protocole réellement exécuté
+- **TF-IDF historique :** unigrammes/bigrammes, `min_df=2`, `max_df=1.0`,
+  `max_features=100000`, TF logarithmique, IDF lissée, norme L2 ; LR L2,
+  `C=1`, `lbfgs`, `max_iter=1000`, seed 42. Ajustement sur train uniquement.
+- **Les BERT :** `bert-base-uncased`, longueur maximale 64, padding dynamique,
+  batch train/validation 16/32, seed 42, AdamW, scheduler linéaire, warm-up et
+  weight decay nuls. Dernière époque imposée, sans sélection sur la validation.
+- **Nouveaux runs :** Tesla T4, FP16 ; full à LR `2e-5`, tête frozen à `1e-3`.
+  Les empreintes attestent les mêmes poids initiaux, un encodeur frozen inchangé
+  et une tête entraînée. Le nombre de paramètres TF-IDF historique n'est pas inventé.
+- **Frozen réellement exécuté :** encodeur gelé mais **dropout actif au train**.
+  La correction préparatoire maintenant l'encodeur en `eval()` n'a pas été exécutée.
+- Les LR différents empêchent d'attribuer tout l'écart exclusivement au gel.
+  Une seed, une validation observée et les analyses qualitatives ne démontrent
+  ni causalité interne ni généralisation sur un test indépendant.
 
-[SST-2 dans GLUE](https://huggingface.co/datasets/nyu-mll/glue) : **67 349 exemples
-de train**, dont des fragments annotés, et **872 de validation officielle** ;
-`0 = négatif`, `1 = positif`. Les labels du test officiel ne sont pas exploités.
+La hausse de validation loss est examinée avec accuracy/F1 et les erreurs
+confiantes ; elle ne prouve pas seule un surapprentissage. Les courbes de loss
+train sont des fenêtres de logs, non des moyennes d'époque.
 
-- **TF-IDF + LR :** apprentissage sur le train uniquement ; unigrammes/bigrammes,
-  `min_df=2`, `max_features=100000`, TF logarithmique, IDF lissée, norme L2 ;
-  régression logistique L2, `C=1`, `lbfgs`, `max_iter=1000`, seed 42.
-- **BERT principal :** `bert-base-uncased` préentraîné d'origine, tête binaire neuve,
-  encodeur et tête fine-tunés **2 époques**, LR **`2e-5`**, seed 42,
-  `max_length=64`, padding dynamique, batch 16/32, AdamW, scheduler linéaire sans
-  warm-up, **Tesla T4 et FP16**, **8 420 étapes**. Modèle de fin d'époque 2,
-  sans sélection de la meilleure époque selon la validation.
+## Cinq phrases personnelles réellement évaluées
 
-Les métriques du smoke test de huit exemples sont exclues de cette comparaison.
-La validation officielle n'est pas un test final indépendant. Les dernières
-fenêtres de training loss ne sont pas des moyennes d'époque. La hausse de
-validation loss, malgré l'amélioration d'accuracy/F1, est discutée prudemment.
+Le run **`sst2-bert-full-replication-seed42-v2`** a classé les cinq phrases
+préannotées : positif, négatif, opinion mixte, négation indirecte et ironie possible.
+Les formulations explicitement positive/négative sont cohérentes avec la lecture
+humaine ; les cas d'opinion mixte, de négation indirecte et d'ironie montrent des divergences
+très confiantes. Les annotations sont illustratives, pas des labels officiels.
+Aucune accuracy de généralisation n'est calculée sur cinq phrases.
 
-La référence TF-IDF reste celle du commit
-[`ecb4c82`](https://github.com/gueri-jpg/nlp-bert-vs-tfidf-sst2/commit/ecb4c82e3a36fd1c3d3d05b2efaad01e996feb5a).
-Les résultats principaux et le reporting étaient publiés au commit
-[`76f188b`](https://github.com/gueri-jpg/nlp-bert-vs-tfidf-sst2/commit/76f188b248ddc23f3eef3dec8f57d7a23ffb26cc).
+Les [prédictions originales](results/phase4/sst2-bert-full-replication-seed42-v2/results/personal_predictions.csv)
+et le [tableau exporté](results/phase4/sst2-bert-full-replication-seed42-v2/results/personal_predictions.md)
+sont conservés. Ces résultats n'appartiennent ni au full historique, ni à TF-IDF,
+ni au frozen. Le test historique préparé reste distingué dans le notebook principal.
 
-## Consulter les sorties ou reproduire les calculs
+## Validation croisée complémentaire
 
-### 1. Lecture sans exécution
+Le train officiel seul est partitionné par `StratifiedGroupKFold(3, shuffle=True,
+random_state=42)`, avec groupes SHA-256 des textes normalisés. Les mêmes folds
+servent à TF-IDF et BERT ; aucun groupe ne chevauche train et validation interne.
+Les cinq groupes à labels contradictoires sont conservés et signalés.
 
-Ouvrir le PDF ou les notebooks dans Jupyter/Colab et lire les sorties enregistrées.
-Aucun GPU n'est nécessaire pour cette consultation. Le PDF se lit sans les fichiers
-sources ; les liens internes et les recalculs des notebooks exigent l'arborescence
-du dépôt. Le [notebook principal dans Colab](https://colab.research.google.com/github/gueri-jpg/nlp-bert-vs-tfidf-sst2/blob/main/notebooks/bert_vs_tfidf_sst2.ipynb)
-ouvre la version publiée sur `main`.
+Accuracy moyenne interne : **90,0249 % pour TF-IDF**, **94,8329 % pour BERT
+à l'époque 4** ; F1 moyen : **91,2196 % / 95,3782 %**. Ces scores et leurs
+écarts-types ne sont pas directement comparables aux scores officiels du tableau
+précédent : partitions et scheduler sur quatre époques diffèrent.
+Voir [l'analyse détaillée](report/cross_validation_analysis.md).
 
-**Ne pas utiliser « Tout exécuter ».** Les verrous `RUN_FULL_TRAINING=False`,
-`RUN_PERSONAL_INFERENCE=False` et `RUN_EXPERIMENT=False` protègent les versions
-remises, mais les anciennes sections contiennent aussi ajustements TF-IDF,
-smoke test, téléchargements et exports. Les sorties historiques affichant `True`
-documentent les sessions réellement autorisées et sont conservées.
+## Lire sans GPU ; vérifier les calculs
 
-### 2. Reporting léger, sans entraînement
+Ouvrir le PDF ou les notebooks et **lire leurs sorties enregistrées sans lancer
+de cellule**. Aucun accès aux modèles n'est nécessaire pour cette lecture.
+Ne pas utiliser « Tout exécuter » : les notebooks conservent le protocole complet,
+dont des installations et ajustements historiques. Les interrupteurs des nouveaux
+entraînements, inférences et de la validation croisée sont désactivés.
 
-Dans un environnement Python 3.11 à 3.13 avec les dépendances du projet :
-
-```powershell
-python -m pip install -r requirements.txt jupyterlab
-```
-
-Pour le reporting principal, ouvrir le notebook à la section 5 et exécuter
-**uniquement les cellules 58, 60, 62, 64, 66 et 69**, dans cet ordre (Markdown
-inclus dans la numérotation). Elles fonctionnent sur CPU, sans charger BERT.
-Elles lisent les exports TF-IDF et les six fichiers `results/phase3/`, vérifient
-leur cohérence et régénèrent le rapport principal et ses figures. L'archive BERT
-locale peut aussi être lue si les copies décompressées sont absentes.
-
-Pour le complément :
+Avec les dépendances Python installées, les deux contrôles suivants sont
+strictement CPU, sans modèle, entraînement ou nouvelle inférence :
 
 ```powershell
+python scripts/report_phase4.py --check
 python scripts/report_cross_validation.py --check
-python scripts/report_cross_validation.py
+python scripts/check_final_delivery.py
 ```
 
-Le premier contrôle ne modifie rien ; le second régénère uniquement le reporting
-complémentaire. Les [instructions détaillées](results/experiments/README.md)
-distinguent les sources légères du ZIP local nécessaire à l'audit des prédictions.
+`python scripts/report_phase4.py` régénère uniquement les analyses et figures
+de phase 4. Les dernières cellules de synthèse du bonus relisent ces mêmes exports.
+Le dossier de soumission est un paquet de lecture ; ses liens relatifs supposant
+l'arborescence du dépôt ne permettent pas tous les recalculs depuis le paquet seul.
 
-### 3. Reproduction volontaire des entraînements
+## Sources, poids et reproduction facultative
 
-Elle est distincte de la lecture et n'est pas nécessaire au rendu. BERT exige
-un GPU compatible, des versions cohérentes et un nouveau dossier de travail
-pour préserver les résultats validés. Les protocoles et checkpoints sont décrits
-dans les notebooks. Toute activation des verrous est une décision explicite ;
-aucun nouvel entraînement n'a été lancé pendant la finalisation.
+- [Rapport scientifique Markdown](report/rapport_final_BERT_vs_TFIDF_SST2.md),
+  [synthèse historique et compléments](report/summary.md).
+- [Sources LaTeX ECC](report/sources_ecc/README_OVERLEAF.md) : classe et logos
+  fournis, `main.tex`, bibliographie et figures. Un seul PDF est officiel.
+- [Exports et audit de phase 4](results/phase4/README.md) : 28 fichiers légers
+  récupérés depuis Drive et vérifiés par SHA-256, plus analyses dérivées.
+- [Sources de validation croisée](results/experiments/README.md).
 
-## Étude complémentaire de validation croisée
+Les poids des deux nouveaux modèles restent dans le
+[dossier Drive des expériences](https://drive.google.com/drive/folders/1CdZfDiU539uMhYtXawTSi1_XVXbMPzVT).
+L'accès anonyme aux dossiers et aux exports légers a été vérifié le 29 novembre
+2026. **Le téléchargement des poids n'a pas été testé** et aucun poids n'a été
+récupéré pendant la finalisation. Les CSV et JSON ne remplacent pas ces modèles.
 
-Trois partitions communes sont construites avec `StratifiedGroupKFold`, seed 42,
-sur le train officiel uniquement. Les SHA-256 des textes normalisés gardent les
-doublons dans le même fold ; aucun groupe ne chevauche train et validation.
-Les cinq groupes à labels contradictoires, dix lignes, sont conservés.
+Reproduire volontairement les apprentissages nécessite un environnement compatible,
+un GPU, un nouveau dossier de run, les réglages documentés dans les notebooks et
+une activation explicite. Les versions effectivement utilisées sont dans les manifestes.
+La finalisation actuelle ne relance aucune expérience.
 
-Les trois modèles BERT suivent quatre époques indépendamment, soit douze
-évaluations. Accuracy moyenne : **90,0249 % pour TF-IDF** et **94,8329 % pour BERT
-à l'époque 4** ; F1 moyen : **91,2196 % et 95,3782 %**. Les moyennes simples,
-écarts-types `ddof=1` et scores OOF sont distingués dans le rapport.
-
-Ces scores internes ne sont pas directement comparables aux scores principaux
-sur 872 exemples. Le scheduler de quatre époques suit une autre trajectoire que
-celui du run principal. Les gains après l'époque 2 sont faibles et hétérogènes,
-tandis que plusieurs indicateurs probabilistes se dégradent. Les logs espacés
-ne permettent pas de reconstituer toutes les moyennes de loss en ligne.
-
-## Poids absents et test personnel non exécuté
-
-Aucun checkpoint BERT fine-tuné ni pipeline TF-IDF sérialisé n'est fourni.
-Les CSV de prédictions, métriques JSON et journaux ne sont pas des poids de modèle.
-Le test des cinq phrases personnelles en cellules 70 et 71 est **préparé mais
-non exécuté**, faute de checkpoint compatible accessible. Il ne doit pas être
-présenté comme une inférence BERT accomplie. La cellule facultative refuse un
-checkpoint sans provenance compatible ; aucun BERT brut ne remplace le modèle entraîné.
-
-## Sources du PDF et dossier de soumission
-
-La [version Markdown scientifique](report/rapport_final_BERT_vs_TFIDF_SST2.md)
-conserve le contenu du rapport. Le PDF publié est la version mise en forme
-en LaTeX fournie par l'auteur depuis `submission/rapport_ECC_BERT_TFIDF_apercu.pdf`,
-copiée à l'identique dans `report/rapport_final_BERT_vs_TFIDF_SST2.pdf`.
-Sa source `.tex` n'est pas incluse. Le script ci-dessous produit une autre
-mise en page depuis le Markdown et protège le PDF final contre l'écrasement.
-
-```powershell
-python -m pip install reportlab==4.5.1 markdown-it-py==4.3.0
-python scripts/build_final_report.py
-python scripts/prepare_submission.py
+```text
+notebooks/          trois notebooks définitifs
+results/           références historiques, CV et phase 4 ; exports scientifiques
+report/            PDF officiel, sources ECC, analyses et figures
+scripts/           audits CPU, reporting, compilation ECC et assemblage
+submission/        trois notebooks, PDF officiel et notice
 ```
 
-La génération Markdown écrit dans `.cache/report_build/`. La dernière commande
-copie les deux notebooks et le PDF final dans `submission/`, avec le nom
-`rapport_ECC_BERT_TFIDF_apercu.pdf`, puis crée `submission_BERT_vs_TFIDF_SST2.zip`.
-Les trois copies sont identiques aux versions du projet ; aucune notice
-`README_SOUMISSION.md` n'est ajoutée. Le dossier est destiné à lire les sorties
-et le PDF ; il n'inclut pas les exports nécessaires à tous les recalculs.
-
-L'option d'envoi recommandée est **notebook principal + PDF + lien GitHub**, avec
-le notebook complémentaire en pièce jointe facultative. Le ZIP est une alternative.
-La limite réelle de pièces jointes du service du professeur n'est pas connue.
-
-## Fichiers conservés et exclusions
-
-- `results/tfidf_*` : référence principale TF-IDF.
-- `results/phase2/` : contrôles et prédictions du smoke test, non utilisés comme scores finaux.
-- `results/phase3/` : six exports réels de BERT à deux époques.
-- `results/experiments/` : exports légers authentifiés et analyses du complément.
-- `report/summary.md` et `report/audit_phase3_bert_tfidf.md` : références scientifiques conservées.
-- `report/figures/` : cinq figures principales ; sous-dossier `cross_validation/` pour le complément.
-
-Poids, checkpoints, caches et ZIP sont exclus de Git. Le ZIP expérimental de
-14 Mo reste une référence locale intacte. `submission/` est également ignoré :
-il duplique les livrables conservés à leurs emplacements canoniques. Aucun ajout
-forcé du ZIP et aucune publication automatique ne sont effectués.
+Le paquet final est `submission_BERT_vs_TFIDF_SST2_FINAL.zip`, sans poids,
+checkpoints, caches ou notebooks préparatoires. Il est construit et contrôlé par
+`python scripts/prepare_submission.py --refresh`, puis vérifié sans modification
+par `python scripts/prepare_submission.py`. Le certificat détaillé figure dans
+[les contrôles de soumission](report/submission_checks.json).
+Aucun e-mail n'est envoyé automatiquement.

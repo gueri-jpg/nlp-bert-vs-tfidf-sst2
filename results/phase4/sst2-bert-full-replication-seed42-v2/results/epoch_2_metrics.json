@@ -1,0 +1,18 @@
+{
+  "run_id": "sst2-bert-full-replication-seed42-v2",
+  "epoch": 2.0,
+  "global_step": 8420,
+  "metrics": {
+    "eval_loss": 0.2961770296096802,
+    "eval_accuracy": 0.9231651376146789,
+    "eval_precision": 0.9161147902869757,
+    "eval_recall": 0.9346846846846847,
+    "eval_f1": 0.9253065774804905,
+    "eval_log_loss": 0.2961824497793309,
+    "eval_runtime": 0.8453,
+    "eval_samples_per_second": 1031.585,
+    "eval_steps_per_second": 33.124,
+    "epoch": 2.0
+  },
+  "training_seconds_through_evaluation": 792.4901962320002
+}

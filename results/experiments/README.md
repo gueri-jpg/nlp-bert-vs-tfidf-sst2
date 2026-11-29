@@ -4,8 +4,8 @@ Ce complément facultatif est terminé : **trois folds TF-IDF et douze évaluati
 BERT**, quatre époques par modèle BERT. Le [notebook exécuté](../../notebooks/experiments_cross_validation.ipynb)
 conserve ses sorties ; `RUN_EXPERIMENT=False` protège maintenant le rendu.
 Le [rapport complémentaire](../../report/cross_validation_analysis.md) présente les
-résultats et leurs limites. Le [rapport principal](../../report/summary.md) et les
-71 cellules du notebook principal restent inchangés.
+résultats et leurs limites. Les sorties scientifiques du notebook principal sont
+conservées ; le [rapport principal](../../report/summary.md) intègre aussi la phase 4.
 
 ## Sources authentiques et arborescence
 

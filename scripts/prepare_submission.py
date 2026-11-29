@@ -1,58 +1,90 @@
-"""Assemble trois livrables locaux et leur ZIP ; aucun envoi ni publication."""
+"""Assembler et vérifier les cinq livrables finaux, sans publication ni e-mail."""
 from pathlib import Path
-from shutil import copyfile
-from zipfile import ZipFile, ZIP_DEFLATED
+import argparse
 import hashlib
 import json
+from shutil import copyfile
+from zipfile import ZipFile,ZIP_DEFLATED
 
 ROOT=Path(__file__).resolve().parents[1]
-DESTINATION=ROOT/"submission"
-ZIP_PATH=ROOT/"submission_BERT_vs_TFIDF_SST2.zip"
-SOURCES={
-    "bert_vs_tfidf_sst2.ipynb":ROOT/"notebooks/bert_vs_tfidf_sst2.ipynb",
-    "rapport_ECC_BERT_TFIDF_apercu.pdf":ROOT/"report/rapport_final_BERT_vs_TFIDF_SST2.pdf",
-    "experiments_cross_validation.ipynb":ROOT/"notebooks/experiments_cross_validation.ipynb",
-}
+DEST=ROOT/'submission'
+ZIP=ROOT/'submission_BERT_vs_TFIDF_SST2_FINAL.zip'
+SOURCES={name:ROOT/'notebooks'/name for name in ['bert_vs_tfidf_sst2.ipynb','bonus_frozen_bert.ipynb','experiments_cross_validation.ipynb']}
+SOURCES['rapport_final_BERT_vs_TFIDF_SST2.pdf']=ROOT/'report/rapport_final_BERT_vs_TFIDF_SST2.pdf'
+NOTICE='''# Soumission — BERT vs TF-IDF sur SST-2
+
+Auteures : Tiendrebeogo Baowendsom Arlette et RABO Gueriatou.
+Encadrant : Serge-Désiré ZOLA. Module 7 — Transformers et BERT.
+
+Dépôt : https://github.com/gueri-jpg/nlp-bert-vs-tfidf-sst2
+
+## Ouvrir en priorité
+
+1. **rapport_final_BERT_vs_TFIDF_SST2.pdf** : rapport officiel au format ECC,
+   performances, dix erreurs historiques, validation croisée, réplication full,
+   Frozen BERT et cinq phrases personnelles réellement testées.
+2. **bert_vs_tfidf_sst2.ipynb** : expérience principale historique,
+   TF-IDF et BERT full à deux époques ; sorties originales conservées.
+3. **bonus_frozen_bert.ipynb** : expériences Colab complémentaires réellement
+   exécutées, full reproduit, frozen et cinq prédictions personnelles du full.
+4. **experiments_cross_validation.ipynb** : étude indépendante à trois folds
+   groupés et quatre époques BERT, sur le train officiel uniquement.
+
+Les modèles ont déjà été entraînés et les sorties scientifiques authentiques
+sont enregistrées. Lire les notebooks sans exécuter de cellule ne nécessite
+aucun GPU. Ne pas utiliser « Tout exécuter » pour consulter le rendu.
+
+## Résultats et réserves
+
+Sur les mêmes 872 exemples officiels : accuracy/F1 de 80,50/81,68 % pour TF-IDF,
+92,55/92,74 % pour le full historique, 92,32/92,53 % pour le full reproduit,
+80,39/81,51 % pour frozen. Le frozen exécuté avait son encodeur gelé mais son
+dropout actif au train. Les learning rates diffèrent ; aucune causalité exclusive
+du gel n'est démontrée. Les cinq annotations personnelles sont illustratives.
+
+Le principal et la réplication sont distincts ; les nouvelles prédictions
+personnelles ne proviennent pas du checkpoint historique absent. La validation
+croisée n'est pas un test indépendant directement comparable au tableau officiel.
+
+## Contenu du paquet
+
+Les trois notebooks et le PDF sont des copies identiques aux fichiers définitifs
+du dépôt, vérifiées par SHA-256. Ce dossier contient exactement ces quatre
+livrables et la présente notice. Les sorties se lisent sans les exports sources.
+Les liens relatifs et recalculs supposent l'arborescence complète du dépôt.
+
+Aucun poids, checkpoint, cache ou notebook préparatoire n'est joint.
+Les modèles volumineux restent sur Drive ; les CSV/JSON ne les remplacent pas.
+Aucun e-mail n'est envoyé automatiquement par le projet.
+'''
 
 
-def digest(path):
-    with path.open("rb") as stream:
-        return hashlib.file_digest(stream,"sha256").hexdigest()
+def sha(p):
+    with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 
 
 def main():
-    for source in SOURCES.values():
-        if not source.is_file() or source.stat().st_size==0:
-            raise FileNotFoundError(f"Livrable manquant : {source}")
-    expected=set(SOURCES)
-    DESTINATION.mkdir(parents=True,exist_ok=True)
-    extra={p.name for p in DESTINATION.iterdir()}-expected
-    if extra:
-        raise FileExistsError(f"Fichiers supplémentaires à conserver et examiner avant assemblage : {sorted(extra)}")
-    # Ne pas écraser une version modifiée manuellement dans submission/.
-    for filename,source in SOURCES.items():
-        destination=DESTINATION/filename
-        if destination.exists() and digest(destination)!=digest(source):
-            raise FileExistsError(f"Copie locale différente, conservée : {destination}")
-    for filename,source in SOURCES.items():
-        copyfile(source,DESTINATION/filename)
-        if digest(source)!=digest(DESTINATION/filename):
-            raise ValueError(f"Copie différente : {filename}")
-    with ZipFile(ZIP_PATH,"w",compression=ZIP_DEFLATED,compresslevel=9) as archive:
-        for filename in sorted(expected):
-            archive.write(DESTINATION/filename,arcname="submission/"+filename)
-    with ZipFile(ZIP_PATH) as archive:
-        if archive.testzip() is not None or set(archive.namelist())!={"submission/"+name for name in expected}:
-            raise ValueError("Intégrité ou chemins internes du ZIP invalides")
-        for name in expected:
-            if archive.read("submission/"+name)!=(DESTINATION/name).read_bytes():
-                raise ValueError("Fichier ZIP différent : "+name)
-    print(json.dumps({"files":{name:(DESTINATION/name).stat().st_size for name in sorted(expected)},
-        "zip":ZIP_PATH.name,"zip_bytes":ZIP_PATH.stat().st_size,
-        "primary_attachments_bytes":sum((DESTINATION/name).stat().st_size for name in
-            ("bert_vs_tfidf_sst2.ipynb","rapport_ECC_BERT_TFIDF_apercu.pdf")),
-        "copies_identical":True,"zip_integrity":"passed","email_sent":False},ensure_ascii=False))
+    parser=argparse.ArgumentParser();parser.add_argument('--refresh',action='store_true',help='Recopier les sources canoniques autorisées')
+    args=parser.parse_args()
+    expected=set(SOURCES)|{'README_SOUMISSION.md'}
+    assert {p.name for p in (ROOT/'notebooks').glob('*.ipynb')}==set(SOURCES)-{'rapport_final_BERT_vs_TFIDF_SST2.pdf'}
+    for source in SOURCES.values():assert source.is_file() and source.stat().st_size>0,source
+    DEST.mkdir(parents=True,exist_ok=True)
+    extra={p.name for p in DEST.iterdir()}-expected
+    if extra:raise FileExistsError('Éléments supplémentaires à archiver avant assemblage : '+str(sorted(extra)))
+    if args.refresh:
+        for name,source in SOURCES.items():copyfile(source,DEST/name)
+        (DEST/'README_SOUMISSION.md').write_text(NOTICE,encoding='utf-8',newline='\n')
+        with ZipFile(ZIP,'w',compression=ZIP_DEFLATED,compresslevel=9) as z:
+            for name in sorted(expected):z.write(DEST/name,arcname='submission/'+name)
+    assert {p.name for p in DEST.iterdir()}==expected
+    for name,source in SOURCES.items():assert sha(source)==sha(DEST/name),name
+    assert (DEST/'README_SOUMISSION.md').read_text(encoding='utf-8')==NOTICE
+    with ZipFile(ZIP) as z:
+        assert z.testzip() is None and set(z.namelist())=={'submission/'+name for name in expected}
+        for name in expected:assert z.read('submission/'+name)==(DEST/name).read_bytes()
+    print(json.dumps({'status':'passed','files':{name:{'bytes':(DEST/name).stat().st_size,'sha256':sha(DEST/name)} for name in sorted(expected)},
+                      'zip':ZIP.name,'zip_bytes':ZIP.stat().st_size,'zip_sha256':sha(ZIP),'entries':len(expected),'email_sent':False},ensure_ascii=True))
 
 
-if __name__=="__main__":
-    main()
+if __name__=='__main__':main()

@@ -1,0 +1,231 @@
+{
+  "access_method": "anonymous HTTPS GET from the shared Google Drive folder",
+  "folder_url": "https://drive.google.com/drive/folders/1CdZfDiU539uMhYtXawTSi1_XVXbMPzVT",
+  "model_weights_downloaded": false,
+  "files": [
+    {
+      "file_id": "1zUt1FHSpFPw4Zt-4zyrJF77mOfI4ZBbr",
+      "url": "https://drive.google.com/uc?export=download&id=1zUt1FHSpFPw4Zt-4zyrJF77mOfI4ZBbr",
+      "path": "sst2-bert-frozen-headlr1e-3-seed42-v1/final_model/config.json",
+      "bytes": 801,
+      "sha256": "041683146f78f40d8f7b606db2461ab68f62a846890fbcf7f651edbd13367aa6",
+      "status": "downloaded_and_type_checked"
+    },
+    {
+      "file_id": "1W7vrCcuR3A31vpNFX0asquDEVaztOQyO",
+      "url": "https://drive.google.com/uc?export=download&id=1W7vrCcuR3A31vpNFX0asquDEVaztOQyO",
+      "path": "sst2-bert-frozen-headlr1e-3-seed42-v1/final_model/provenance.json",
+      "bytes": 3439,
+      "sha256": "61dc9b7daa41f046dcee4a0cff6ae5aef0ba52ffb79f640ecec86514b6c76d3f",
+      "status": "downloaded_and_type_checked"
+    },
+    {
+      "file_id": "147nGGUpHvk5wP9uLzfscDj-RSs3509vz",
+      "url": "https://drive.google.com/uc?export=download&id=147nGGUpHvk5wP9uLzfscDj-RSs3509vz",
+      "path": "sst2-bert-frozen-headlr1e-3-seed42-v1/final_model/trainer_state.json",
+      "bytes": 16579,
+      "sha256": "b65da4e6dc76230a2b3274c4ac15975fcb4cddd187abb33a451146e53433bd38",
+      "status": "downloaded_and_type_checked"
+    },
+    {
+      "file_id": "1R8utkrt5QbS4nB0vll8TSEl4JU3hIoni",
+      "url": "https://drive.google.com/uc?export=download&id=1R8utkrt5QbS4nB0vll8TSEl4JU3hIoni",
+      "path": "sst2-bert-frozen-headlr1e-3-seed42-v1/final_model/training_arguments.json",
+      "bytes": 4283,
+      "sha256": "e4ee22c3307f0e3f214d20c588bfade5dce96d44d37829cb0927267ffe0cee59",
+      "status": "downloaded_and_type_checked"
+    },
+    {
+      "file_id": "1c8zzLc7TR_s3d3EwfxtRlJbxKGurPhsE",
+      "url": "https://drive.google.com/uc?export=download&id=1c8zzLc7TR_s3d3EwfxtRlJbxKGurPhsE",
+      "path": "sst2-bert-frozen-headlr1e-3-seed42-v1/results/confusion_matrix.png",
+      "bytes": 27138,
+      "sha256": "c90facb34960bc1384efaf6545e43bb7011de7936f9f9416259342bdf4f7a418",
+      "status": "downloaded_and_type_checked"
+    },
+    {
+      "file_id": "1QeCeETJkgiAvCBpMZLqYJEMgvyaEvkoS",
+      "url": "https://drive.google.com/uc?export=download&id=1QeCeETJkgiAvCBpMZLqYJEMgvyaEvkoS",
+      "path": "sst2-bert-frozen-headlr1e-3-seed42-v1/results/epoch_1_metrics.json",
+      "bytes": 533,
+      "sha256": "e4fc2db688351a6bfacc49c52452402b1ea9e0993649777696ad75adb257c905",
+      "status": "downloaded_and_type_checked"
+    },
+    {
+      "file_id": "191bt_kikQkhj1UEatVjHgP9m1tRmK3we",
+      "url": "https://drive.google.com/uc?export=download&id=191bt_kikQkhj1UEatVjHgP9m1tRmK3we",
+      "path": "sst2-bert-frozen-headlr1e-3-seed42-v1/results/epoch_2_metrics.json",
+      "bytes": 535,
+      "sha256": "0d5858e21a1027d750a7ceb3d91636cf652468e656a1d7474af405094e77b5c5",
+      "status": "downloaded_and_type_checked"
+    },
+    {
+      "file_id": "1XIP_jJWnFdh6Q5nipUZFDjRp9lh4qI0u",
+      "url": "https://drive.google.com/uc?export=download&id=1XIP_jJWnFdh6Q5nipUZFDjRp9lh4qI0u",
+      "path": "sst2-bert-frozen-headlr1e-3-seed42-v1/results/metrics.json",
+      "bytes": 742,
+      "sha256": "f2d4c9233d48542e7bce587bfb86dcb310184a251c1db283f83b52d92168db98",
+      "status": "downloaded_and_type_checked"
+    },
+    {
+      "file_id": "14UuLjr_MxE2O-zj7HbA5bcAxOozPSVIM",
+      "url": "https://drive.google.com/uc?export=download&id=14UuLjr_MxE2O-zj7HbA5bcAxOozPSVIM",
+      "path": "sst2-bert-frozen-headlr1e-3-seed42-v1/results/training_aggregate.json",
+      "bytes": 193,
+      "sha256": "849aaf6afc52a4a0425769f606bbc4429c9fa605b7ca69b1a5e176295bd01114",
+      "status": "downloaded_and_type_checked"
+    },
+    {
+      "file_id": "1DdDtpnRAHsyUo1p_s5-JeBhqB2C1ZMXP",
+      "url": "https://drive.google.com/uc?export=download&id=1DdDtpnRAHsyUo1p_s5-JeBhqB2C1ZMXP",
+      "path": "sst2-bert-frozen-headlr1e-3-seed42-v1/results/training_history.csv",
+      "bytes": 7303,
+      "sha256": "a8c57f1fd81fcbe5116583e3ee30ec1bee4a57db79256435e4ec94b0e816a3cd",
+      "status": "downloaded_and_type_checked"
+    },
+    {
+      "file_id": "1GqhVi2YVmQ0xZUsLsfNvi-t92icuEk7y",
+      "url": "https://drive.google.com/uc?export=download&id=1GqhVi2YVmQ0xZUsLsfNvi-t92icuEk7y",
+      "path": "sst2-bert-frozen-headlr1e-3-seed42-v1/results/validation_export_check.json",
+      "bytes": 195,
+      "sha256": "1f46b406c8692497ba1997784978e291d0526fc3286f4019ce439013d1f5ea14",
+      "status": "downloaded_and_type_checked"
+    },
+    {
+      "file_id": "10-nrYmMc67UZjcMrZPWoj24XysZxuSz5",
+      "url": "https://drive.google.com/uc?export=download&id=10-nrYmMc67UZjcMrZPWoj24XysZxuSz5",
+      "path": "sst2-bert-frozen-headlr1e-3-seed42-v1/results/validation_predictions.csv",
+      "bytes": 207683,
+      "sha256": "ab24b67adb9bcb23b2e9a619ab1c9caac8400fd69231aa87239dacef31e0c86f",
+      "status": "downloaded_and_type_checked"
+    },
+    {
+      "file_id": "1j3lBETs8I6_DM-ghItY-x0i7B48jghKj",
+      "url": "https://drive.google.com/uc?export=download&id=1j3lBETs8I6_DM-ghItY-x0i7B48jghKj",
+      "path": "sst2-bert-frozen-headlr1e-3-seed42-v1/run_manifest.json",
+      "bytes": 2664,
+      "sha256": "ad13bcbd9e3ae2005b438e916cdb74162665490b2eaedb4fdf52ec6efdeaa127",
+      "status": "downloaded_and_type_checked"
+    },
+    {
+      "file_id": "1f0x-tKRFLzeOjNEiNtgjh1Fr62VSulz7",
+      "url": "https://drive.google.com/uc?export=download&id=1f0x-tKRFLzeOjNEiNtgjh1Fr62VSulz7",
+      "path": "sst2-bert-full-replication-seed42-v2/final_model/config.json",
+      "bytes": 801,
+      "sha256": "041683146f78f40d8f7b606db2461ab68f62a846890fbcf7f651edbd13367aa6",
+      "status": "downloaded_and_type_checked"
+    },
+    {
+      "file_id": "1gz4iTFljzkNfj9dh79CRdHjfydRhfl5G",
+      "url": "https://drive.google.com/uc?export=download&id=1gz4iTFljzkNfj9dh79CRdHjfydRhfl5G",
+      "path": "sst2-bert-full-replication-seed42-v2/final_model/provenance.json",
+      "bytes": 14525,
+      "sha256": "cf51976ec8e1e44adc7d6e7b2da0bc695976025255726ef2d91dbfc25e22c0fa",
+      "status": "downloaded_and_type_checked"
+    },
+    {
+      "file_id": "1KOIpBuk5y2Kh0WdtK0eoa3q_1L7iK6Ih",
+      "url": "https://drive.google.com/uc?export=download&id=1KOIpBuk5y2Kh0WdtK0eoa3q_1L7iK6Ih",
+      "path": "sst2-bert-full-replication-seed42-v2/final_model/trainer_state.json",
+      "bytes": 16603,
+      "sha256": "2eedae7c19b27675dbe17038646fb6b51bca25f28edb4d3a4218001be9d06150",
+      "status": "downloaded_and_type_checked"
+    },
+    {
+      "file_id": "1dhZj5qnpv4aV4PcHR8CTNcYkOpueZqE1",
+      "url": "https://drive.google.com/uc?export=download&id=1dhZj5qnpv4aV4PcHR8CTNcYkOpueZqE1",
+      "path": "sst2-bert-full-replication-seed42-v2/final_model/training_arguments.json",
+      "bytes": 4281,
+      "sha256": "31f1a7d1878449ea61c978d3da46427ab4234f617d7bd09dfda1a7e78756bf2a",
+      "status": "downloaded_and_type_checked"
+    },
+    {
+      "file_id": "1VIUcoavxcBWknT0SjbtFf6zlkxrKGevg",
+      "url": "https://drive.google.com/uc?export=download&id=1VIUcoavxcBWknT0SjbtFf6zlkxrKGevg",
+      "path": "sst2-bert-full-replication-seed42-v2/results/confusion_matrix.png",
+      "bytes": 27274,
+      "sha256": "ff5b675a96c69b36c4cad931f96c02d9580627824ae7031a5f79c31e1f7660ee",
+      "status": "downloaded_and_type_checked"
+    },
+    {
+      "file_id": "1BYTwlxM3IyR8rHh5fNgIfKxYqH92Svhb",
+      "url": "https://drive.google.com/uc?export=download&id=1BYTwlxM3IyR8rHh5fNgIfKxYqH92Svhb",
+      "path": "sst2-bert-full-replication-seed42-v2/results/epoch_1_metrics.json",
+      "bytes": 532,
+      "sha256": "119e35e33d40aa45833048cb2aa1e5fdc76c4663859ef08983b3fce449c99862",
+      "status": "downloaded_and_type_checked"
+    },
+    {
+      "file_id": "1-P5-7Mg6l1VTQAh4Kioz7hJGVuPrGAFr",
+      "url": "https://drive.google.com/uc?export=download&id=1-P5-7Mg6l1VTQAh4Kioz7hJGVuPrGAFr",
+      "path": "sst2-bert-full-replication-seed42-v2/results/epoch_2_metrics.json",
+      "bytes": 532,
+      "sha256": "8c6e9ac21a944a09ebba69d1470a2526961753da22b74f38aed973336a2ce890",
+      "status": "downloaded_and_type_checked"
+    },
+    {
+      "file_id": "1ae5qIyyZ4t_g6jddurV9ZRX08Sspe9Do",
+      "url": "https://drive.google.com/uc?export=download&id=1ae5qIyyZ4t_g6jddurV9ZRX08Sspe9Do",
+      "path": "sst2-bert-full-replication-seed42-v2/results/metrics.json",
+      "bytes": 11828,
+      "sha256": "0cbcc0f5309eed2fa4439c4f558b134eea4aa26dd15490a5e956ee9dcbb08898",
+      "status": "downloaded_and_type_checked"
+    },
+    {
+      "file_id": "1XJCL4jmJa7pQXCkR-2ENMSeBoD1ligr0",
+      "url": "https://drive.google.com/uc?export=download&id=1XJCL4jmJa7pQXCkR-2ENMSeBoD1ligr0",
+      "path": "sst2-bert-full-replication-seed42-v2/results/personal_predictions.csv",
+      "bytes": 1630,
+      "sha256": "e85200ca3ab8603996ad2da218302932388cc50952a1cd34ac6b09a131a9ee0f",
+      "status": "downloaded_and_type_checked"
+    },
+    {
+      "file_id": "1LbB8RsuoVDYI5i5058uT1oWJWcJVSVmA",
+      "url": "https://drive.google.com/uc?export=download&id=1LbB8RsuoVDYI5i5058uT1oWJWcJVSVmA",
+      "path": "sst2-bert-full-replication-seed42-v2/results/personal_predictions.md",
+      "bytes": 1284,
+      "sha256": "a1c07fbc8cbca55c0e16e4df75a060298387cec13d7e22a34120faf694d252dc",
+      "status": "downloaded_and_type_checked"
+    },
+    {
+      "file_id": "1YPDf9YEOuR-pFk1Lx682i0RS6pqrclPB",
+      "url": "https://drive.google.com/uc?export=download&id=1YPDf9YEOuR-pFk1Lx682i0RS6pqrclPB",
+      "path": "sst2-bert-full-replication-seed42-v2/results/training_aggregate.json",
+      "bytes": 196,
+      "sha256": "298c2bca4c7ccc81feb7276fabd1cd2f5e01be60917b630c8b6ad33fae9b5044",
+      "status": "downloaded_and_type_checked"
+    },
+    {
+      "file_id": "1qmt6Djm1XLWh5RbEtATIGmxTfJXmk3Qj",
+      "url": "https://drive.google.com/uc?export=download&id=1qmt6Djm1XLWh5RbEtATIGmxTfJXmk3Qj",
+      "path": "sst2-bert-full-replication-seed42-v2/results/training_history.csv",
+      "bytes": 7324,
+      "sha256": "dd1e7b30cd6b3ef778b68a74181fa274b42ded696adcb28d06f7d59ac63c11c3",
+      "status": "downloaded_and_type_checked"
+    },
+    {
+      "file_id": "1tHFevmvhUQKvHN5AW8DKvBk7UBJup2o4",
+      "url": "https://drive.google.com/uc?export=download&id=1tHFevmvhUQKvHN5AW8DKvBk7UBJup2o4",
+      "path": "sst2-bert-full-replication-seed42-v2/results/validation_export_check.json",
+      "bytes": 194,
+      "sha256": "21969ed4151ddc6ef4261bc8fd519f6679150d55e8b14d4d964756c76268a2c6",
+      "status": "downloaded_and_type_checked"
+    },
+    {
+      "file_id": "177_fZYqcMqG51LcyBuwTm-jpDDlMQcX6",
+      "url": "https://drive.google.com/uc?export=download&id=177_fZYqcMqG51LcyBuwTm-jpDDlMQcX6",
+      "path": "sst2-bert-full-replication-seed42-v2/results/validation_predictions.csv",
+      "bytes": 207378,
+      "sha256": "a26efb72e44d56c4fd63df67862861f136a8611d6fd9a5f20a296111ca409230",
+      "status": "downloaded_and_type_checked"
+    },
+    {
+      "file_id": "1H3FCO3BG1WI15EYxi_lh3iBNjXDNBgNf",
+      "url": "https://drive.google.com/uc?export=download&id=1H3FCO3BG1WI15EYxi_lh3iBNjXDNBgNf",
+      "path": "sst2-bert-full-replication-seed42-v2/run_manifest.json",
+      "bytes": 13755,
+      "sha256": "3b0078433e241076c68698a3226b92a061101531ef9c5c9f31b2a6b5ae1503a1",
+      "status": "downloaded_and_type_checked"
+    }
+  ]
+}

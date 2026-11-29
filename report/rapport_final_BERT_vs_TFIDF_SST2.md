@@ -3,7 +3,9 @@ Classification binaire du sentiment — rapport scientifique final
 
 Module 7 : Transformers et BERT
 
-Auteur(s) : à compléter
+Auteures : Tiendrebeogo Baowendsom Arlette et RABO Gueriatou
+
+Encadrant : Serge-Désiré ZOLA
 
 Échéance : 29 novembre 2026 à 23h55
 
@@ -395,74 +397,101 @@ Téléchargements, interruptions et calcul perdu sont exclus. Le rapport détail
 `report/cross_validation_analysis.md` fournit les douze évaluations, les calculs
 OOF, les coûts et les contrôles de provenance.
 
-## 10. Limites méthodologiques et phrases personnelles
+## 10. Réplication indépendante et Frozen BERT
 
-- Une seule seed et une validation principale de 872 exemples, observée pendant
-  l'entraînement ; aucun test final indépendant nouveau.
-- La comparaison de systèmes différents n'isole pas causalement le MLM, [CLS],
-  une tête d'attention ou le rôle du préentraînement.
-- Les catégories des dix erreurs sont des hypothèses linguistiques ; la sélection
-  est illustrative, et certaines phrases isolées ou annotations sont ambiguës.
-- Les probabilités de l'époque 1 principale sont absentes. Des fenêtres de logs
-  ne permettent pas de reconstruire intégralement les moyennes de tous les batches.
-- Le groupement CV bloque les doublons normalisés, pas les paraphrases ou fragments
-  différents d'une même critique ; les folds ne sont pas indépendants.
-- Le vocabulaire, la troncature à 64 et les différences de scheduler limitent
-  les comparaisons ; aucune époque optimale universelle n'est établie.
-- Aucun checkpoint BERT fine-tuné ni pipeline TF-IDF sérialisé n'est fourni.
-  Les CSV de prédictions et JSON de suivi ne sont pas des poids de modèle.
+Les 28 exports légers ont été réellement récupérés depuis le dossier Drive fourni et vérifiés par SHA-256.
+Les CSV de validation sont alignés par idx, texte et label, sans modèle chargé ni nouvelle inférence.
+Les deux runs ont terminé deux époques et 8 420 étapes, sur Tesla T4 en FP16.
+Leurs poids initiaux sont identiques selon les manifestes ; le poids de l'encodeur frozen reste inchangé,
+sa tête change, tandis que l'encodeur et la tête du full changent.
 
-### Test des cinq phrases personnelles : préparé, non exécuté
+**Configuration exécutée : dropout encodeur frozen actif pendant l'apprentissage.**
+La variante préparatoire forçant eval n'a pas été exécutée. Full : LR 2e-5 ; tête frozen : LR 1e-3.
+Leurs écarts ne sont pas attribuables exclusivement au gel. La dernière époque est imposée, sans sélection de meilleure époque.
 
-Les cellules 70 et 71 du notebook principal préparent cinq phrases anglaises
-(positive, négative, mixte, négation indirecte, ironie possible) et une inférence
-facultative désactivée. Aucun checkpoint compatible n'a été retrouvé dans les
-emplacements accessibles ; **aucune véritable prédiction personnelle n'a été
-exécutée**. Cette étape de la feuille de route n'est donc pas présentée comme
-démontrée. La tokenisation illustrative antérieure n'était pas une classification.
+## 11. Tableau des quatre configurations
 
-Pour la terminer sans réentraîner, il faudrait récupérer les poids authentiques
-du run principal à deux époques, leur configuration, le tokenizer et les preuves
-de provenance. Un BERT préentraîné brut ne peut pas se substituer au classifieur
-fine-tuné. Une éventuelle inférence TF-IDF ne serait pas une inférence BERT.
+| Configuration | Accuracy | Précision | Rappel | F1 positif | Erreurs | Paramètres entraînables | Époques |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| TF-IDF historique | 80,50 % | 78,31 % | 85,36 % | 81,68 % | 170 | non exporté | — |
+| BERT full historique | 92,55 % | 92,02 % | 93,47 % | 92,74 % | 65 | 109483778 | 2 |
+| BERT full reproduit | 92,32 % | 91,61 % | 93,47 % | 92,53 % | 67 | 109483778 | 2 |
+| Frozen BERT | 80,39 % | 78,38 % | 84,91 % | 81,51 % | 171 | 1538 | 2 |
 
-## 11. Conclusion principale — sept lignes
+![Quatre configurations](figures/phase4/four_configurations.png)
 
-La référence lexicale TF-IDF + LR atteint 80,50 % d'accuracy et 81,68 % de F1.\
-BERT atteint 92,55 % d'accuracy et 92,74 % de F1 après deux époques supervisées.\
-Le préentraînement MLM prépare des représentations contextuelles de la langue.\
-La représentation de [CLS] alimente le pooler et la tête de classification binaire.\
-Le fine-tuning adapte l'encodeur et cette tête aux labels de sentiment.\
-Les 136 corrections et 31 nouvelles erreurs donnent 105 bonnes décisions nettes.\
-Ce résultat ne démontre ni causalité interne ni généralisation à d'autres domaines.
+![Matrices des nouveaux runs](figures/phase4/new_runs_confusion_matrices.png)
 
-## 12. Références et reproductibilité
+Écart full reproduit − frozen : **11,9266 points d'accuracy**, soit **104 erreurs de moins** ; **11,0171 points de F1**.
+La réplication full comporte deux erreurs de plus que le full historique (−0,2294 point d'accuracy).
+Le nombre de coefficients TF-IDF historique n'est pas disponible ; il n'est pas reconstitué par réentraînement.
 
-- Socher et al. (2013), *Recursive Deep Models for Semantic Compositionality Over
-  a Sentiment Treebank*, EMNLP. https://aclanthology.org/D13-1170/
-- Devlin, Chang, Lee et Toutanova (2019), *BERT: Pre-training of Deep Bidirectional
-  Transformers for Language Understanding*, NAACL-HLT. https://aclanthology.org/N19-1423/
-- SST-2 dans GLUE, distribution Hugging Face : https://huggingface.co/datasets/nyu-mll/glue
-- Fiche BERT-base original : https://huggingface.co/google-bert/bert-base-uncased
-- Transformers, documentation BERT : https://huggingface.co/docs/transformers/v4.57.1/en/model_doc/bert
-- scikit-learn, StratifiedGroupKFold : https://scikit-learn.org/1.7/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html
-- SciPy, test binomial exact utilisé pour McNemar : https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.binomtest.html
-- Support fourni du module 7, `NLP_Course_Module7_Transformer_BERT (1).pptx`, diapositives 28 à 30.
+## 12. Époques, confiance et coût
 
-Les sources scientifiques sont `report/summary.md`, `report/cross_validation_analysis.md`,
-les notebooks et les exports CSV/JSON du dépôt. Les résultats TF-IDF se rattachent
-au commit ecb4c82 ; les résultats principaux et figures étaient publiés au commit
-76f188b. Le présent rapport PDF et les corrections de finalisation sont préparés
-localement et ne sont pas encore publiés à ce stade.
+| Run | Époque | Loss val. | Accuracy | F1 |
+|---|---:|---:|---:|---:|
+| full | 1 | 0,277378 | 92,20 % | 92,31 % |
+| full | 2 | 0,296177 | 92,32 % | 92,53 % |
+| frozen | 1 | 0,434480 | 80,85 % | 79,61 % |
+| frozen | 2 | 0,427828 | 80,39 % | 81,51 % |
 
-Les notebooks s'ouvrent sans exécuter de cellule pour consulter leurs sorties.
-`RUN_FULL_TRAINING=False`, `RUN_PERSONAL_INFERENCE=False` et `RUN_EXPERIMENT=False`
-protègent les versions remises. Ne pas utiliser « Tout exécuter ». Le reporting
-principal se régénère uniquement avec les cellules 58, 60, 62, 64, 66 et 69 ;
-le complément dispose de `python scripts/report_cross_validation.py --check`.
-Ces opérations utilisent les exports ; elles ne réentraînent aucun modèle.
+![Suivi des nouveaux runs](figures/phase4/new_runs_training.png)
 
-Le code, les dépendances et les exports légers restent dans le dépôt. Le ZIP CV
-local contient les prédictions volumineuses nécessaires à l'audit complet, mais
-aucun poids. Le PDF est autonome pour la lecture ; les notebooks et le dossier
-d'envoi ne constituent pas un environnement autonome de recalcul.
+Le full améliore légèrement accuracy/F1 pendant que la validation loss augmente. Parmi ses 67 erreurs,
+48 ont une confiance ≥ 90 %, dont 20 ≥ 99 %. Cela ne suffit pas seul à prouver un surapprentissage.
+Le frozen perd légèrement en accuracy entre les deux époques tandis que son F1 s'améliore ; l'époque 2 reste celle du protocole.
+Les losses train tracées sont des fenêtres de logs, non des moyennes d'époque.
+Les log-loss des CSV finaux sont 0,2961534695 et 0,4277857932 ; leurs écarts aux évaluations d'époque 2,
+environ 2,90e-5 et 4,09e-5, sont conservés sans correction arbitraire.
+Les durées murales incluant exports sont 823,6 s (full) et 209,9 s (frozen), pas un benchmark matériel isolé.
+
+## 13. Cinq phrases personnelles réellement évaluées
+
+Modèle : `sst2-bert-full-replication-seed42-v2`. Empreinte déclarée :
+`be012374f1c4fd953ed6d8f5eeeab2e7c390d6cea2d13dac0457b32add052a90`.
+Le checkpoint historique reste absent ; ces prédictions appartiennent au nouveau run.
+Les interprétations humaines ne sont pas des labels officiels. Aucun score de généralisation sur cinq phrases.
+
+| Catégorie | Phrase | Prédiction | P(négatif) | P(positif) |
+|---|---|---|---:|---:|
+| Positif explicite | This film won me over with its warm characters and beautifully paced ending. | positif | 0,0286 % | 99,9714 % |
+| Négatif explicite | I found the story tedious, the acting wooden, and the ending deeply unsatisfying. | négatif | 99,9392 % | 0,0608 % |
+| Opinion mixte | The performances are excellent, although the uneven story left me frustrated. | positif | 0,0708 % | 99,9292 % |
+| Négation indirecte | I would not say this film is a waste of time. | négatif | 99,2592 % | 0,7408 % |
+| Ironie possible | Wonderful, another predictable twist that I could see coming from the opening scene. | positif | 0,5069 % | 99,4931 % |
+
+**Positif explicite :** Le jugement favorable est cohérent avec l'interprétation humaine préalable.
+
+**Négatif explicite :** Le jugement défavorable est cohérent avec l'interprétation humaine préalable.
+
+**Opinion mixte :** La prédiction positive très confiante contraste avec la lecture mixte, plutôt négative. Une pondération différente des propositions est une hypothèse, pas une cause démontrée.
+
+**Négation indirecte :** La prédiction négative contraste avec la lecture positive possible. La portée de la négation indirecte est une piste interprétative ; les mécanismes internes ne sont pas observés.
+
+**Ironie possible :** La prédiction positive contraste avec l'interprétation sarcastique négative attendue. Cette lecture de l'ironie est humaine et ne constitue pas un label officiel.
+
+## 14. Limites
+
+Une seed, validation observée pendant le fine-tuning, aucun nouveau test indépendant, learning rates différents,
+dropout frozen réellement actif, analyses linguistiques illustratives et probabilités non garanties calibrées.
+Les scores CV à trois folds/quatre époques ne sont pas directement comparables aux validations officielles à deux époques.
+Les métadonnées et sorties Colab attestent les sauvegardes et rechargements ; les poids eux-mêmes n'ont pas été téléchargés pendant cet audit.
+
+## 15. Conclusion générale — sept lignes
+
+TF-IDF atteint 80,50 % d'accuracy, contre 92,55 % pour le full historique.\
+Le full reproduit atteint 92,32 %, et le frozen 80,39 %.\
+Le MLM fournit des représentations contextuelles initiales à BERT.\
+La représentation de [CLS] alimente le pooler et la tête binaire.\
+Le fine-tuning supervisé adapte l'encodeur et la tête aux labels.\
+Les cinq phrases illustrent des limites de nuance, négation et ironie.\
+LR différents, une seed et validation observée limitent les conclusions.
+
+## 16. Sources et reproductibilité
+
+Trois notebooks : principal historique, validation croisée, bonus exécuté.
+Les références scientifiques restent celles du rapport ECC et de sa bibliographie `sources_ecc/bibtex.bib`.
+`python scripts/report_phase4.py --check` vérifie les 28 sources légères et tous les calculs sans modèle.
+`python scripts/report_cross_validation.py --check` vérifie le complément CV sans le relancer.
+Le PDF officiel est `rapport_final_BERT_vs_TFIDF_SST2.pdf`, compilé avec la classe et les logos ECC fournis.
+Les modèles volumineux restent sur Drive ; un ZIP léger ou des CSV ne permettent pas de nouvelles inférences.

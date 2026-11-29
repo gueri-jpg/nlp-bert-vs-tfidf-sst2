@@ -1,0 +1,95 @@
+{
+  "run_id": "sst2-bert-frozen-headlr1e-3-seed42-v1",
+  "protocol": {
+    "schema": 1,
+    "plan": {
+      "model_name": "bert-base-uncased",
+      "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+      "mode": "frozen",
+      "seed": 42,
+      "data_seed": 42,
+      "num_labels": 2,
+      "num_train_epochs": 2,
+      "max_length": 64,
+      "per_device_train_batch_size": 16,
+      "per_device_eval_batch_size": 32,
+      "gradient_accumulation_steps": 1,
+      "learning_rate": 0.001,
+      "optim": "adamw_torch",
+      "lr_scheduler_type": "linear",
+      "warmup_ratio": 0.0,
+      "warmup_steps": 0,
+      "weight_decay": 0.0,
+      "adam_beta1": 0.9,
+      "adam_beta2": 0.999,
+      "adam_epsilon": 1e-08,
+      "max_grad_norm": 1.0,
+      "logging_steps": 100,
+      "selection": "last_epoch_2_no_best_model_selection",
+      "frozen_encoder_dropout": "train_mode_active_as_in_full"
+    },
+    "versions": {
+      "torch": "2.15.0",
+      "transformers": "4.57.6",
+      "accelerate": "1.15.0",
+      "datasets": "4.8.5",
+      "tokenizers": "0.22.2",
+      "huggingface-hub": "0.36.2",
+      "safetensors": "0.8.0",
+      "numpy": "2.5.5",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.7.2",
+      "python": "3.13.16",
+      "cuda_runtime": "13.2"
+    },
+    "fp16": true,
+    "gpu": "Tesla T4",
+    "world_size": 1,
+    "n_train": 67349,
+    "n_validation": 872,
+    "steps_per_epoch": 4210,
+    "expected_total_steps": 8420,
+    "dataset_fingerprints": {
+      "train": "e0f6962d602757cb",
+      "validation": "0e2b00033b48693f"
+    },
+    "dataset_sha256": {
+      "train": "9fa2f2c21fe065a8aa3dfc706b6c802d2cffa7309ed57ed22d0371b6bc59aa21",
+      "validation": "dd5ac3ff6d6b82764596848824822006276abcfb7401d6c44078d01f852cfce4"
+    },
+    "class_counts": {
+      "train": {
+        "0": 29780,
+        "1": 37569
+      },
+      "validation": {
+        "0": 428,
+        "1": 444
+      }
+    }
+  },
+  "initial_hashes": {
+    "bert.": "bb6a4d29c997732d007ebb7bd1ba31fa2a0881958996c15d2a1c58d25173d71e",
+    "classifier.": "24fd2db8a8e40059c7c51db0993c3bc5d21cd48591af0036f3b317c8ed850e1f"
+  },
+  "parameter_counts": {
+    "total": 109483778,
+    "trainable": 1538,
+    "trainable_names": [
+      "classifier.weight",
+      "classifier.bias"
+    ]
+  },
+  "created_utc": "2026-11-29T10:23:29.983237+00:00",
+  "attempts": [
+    {
+      "started_utc": "2026-11-29T10:23:29.995300+00:00",
+      "mode": "new",
+      "checkpoint": null,
+      "status": "completed",
+      "finished_utc": "2026-11-29T10:26:59.949368+00:00",
+      "retained_training_seconds": 209.416304631,
+      "wall_seconds_including_export": 209.94468146300005
+    }
+  ]
+}

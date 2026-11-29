@@ -1,0 +1,385 @@
+% Projet Overleaf adapte du template officiel ECC fourni par l'etudiant.
+% Classe et logos d'origine conserves (rapportECC.cls, logos/).
+% Donnees du rapport : document scientifique valide le 28 novembre 2026.
+% IMPORTANT : renseigner les champs AUTEURS et ENCADRANTS avant la remise.
+\documentclass{rapportECC}
+\errorcontextlines=100
+\usepackage{booktabs,tabularx,array,enumitem,microtype,xcolor,csquotes}
+\usepackage[backend=bibtex,style=authoryear,sorting=nyt]{biblatex}
+\addbibresource{bibtex.bib}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\today}{29 novembre 2026}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\captionsetup{font=small}
+\hypersetup{pdftitle={BERT vs TF-IDF sur SST-2},pdfsubject={Rapport scientifique - Module 7 NLP},pdfauthor={Tiendrebeogo Baowendsom Arlette et RABO Gueriatou},colorlinks=false}
+\newcommand{\legende}[2]{\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=6.4cm,keepaspectratio]{#1}\caption{#2}\end{figure}}
+\newcommand{\erroritem}[6]{\subsubsection*{Exemple #1 --- #2}\emph{\enquote{#3}}\par\textbf{Réel :} #4 ; \textbf{BERT :} #5.\par #6\par}
+\renewcommand{\arraystretch}{1.24}
+
+\begin{document}
+
+% ----------- Informations a completer AVANT ENVOI -----------
+\titre{BERT vs TF-IDF sur SST-2}
+\UE{NLP --- Module 7}
+\sujet{Transformers, classification de sentiments et comparaison de modèles}
+\eleves{Tiendrebeogo Baowendsom Arlette\\RABO Gueriatou}
+\Encadrants{Serge-Désiré ZOLA}
+% -----------------------------------------------------------
+
+\fairemarges
+\fairepagedegarde
+\section*{Résumé}
+\addcontentsline{toc}{section}{Résumé}
+Cette étude compare une représentation lexicale TF-IDF suivie d'une régression logistique à BERT-base
+sur la validation officielle SST-2 de 872 exemples, après apprentissage sur les 67\,349 exemples du train.
+La baseline historique atteint 80,50\,\% d'accuracy et le BERT full historique 92,55\,\%.
+Une réplication indépendante atteint 92,32\,\%, contre 80,39\,\% pour un encodeur BERT gelé avec tête entraînable.
+L'écart full reproduit--frozen est de 11,93 points, sans pouvoir l'attribuer exclusivement au gel, notamment
+parce que leurs learning rates diffèrent. Le dropout de l'encodeur frozen était actif pendant l'apprentissage.
+Une analyse de dix erreurs historiques, une validation croisée groupée distincte et cinq phrases personnelles
+réellement classées par le full reproduit complètent l'étude. Les résultats soulignent des limites sur la négation,
+les opinions mixtes et l'ironie ; ils ne démontrent ni causalité interne ni généralisation indépendante.
+
+\textbf{Mots-clés :} SST-2 ; TF-IDF ; BERT ; fine-tuning ; encodeur gelé ; analyse de sentiments ; confiance.
+\newpage
+\tabledematieres
+
+\section{Introduction}
+La classification de sentiments consiste ici à prédire si une critique de film exprime un jugement négatif ou positif. Ce projet universitaire compare une représentation lexicale TF-IDF suivie d'une régression logistique à un encodeur BERT préentraîné, adapté par apprentissage supervisé. L'objectif est de mesurer les performances sur une même validation SST-2, d'examiner les erreurs de classification et de discuter les limites des probabilités prédites.
+
+Les trois livrables demandés sont le notebook BERT, le reporting des performances et la comparaison avec TF-IDF. L'expérience principale correspond à un véritable fine-tuning de deux époques ; la validation croisée groupée à trois folds et quatre époques constitue une \emph{étude complémentaire indépendante}. Aucun entraînement n'a été effectué pour réaliser le présent rapport.
+
+\section{Jeu de données et protocole d'évaluation}
+SST-2 est la configuration binaire du Stanford Sentiment Treebank utilisée dans GLUE \parencite{socher2013,wang2018}. Les textes sont des critiques de films en anglais ; le train officiel contient également des fragments annotés. Les classes sont \textbf{0 = négatif} et \textbf{1 = positif}. Le train sert à ajuster les modèles et la validation officielle à les évaluer. Les labels du test officiel ne sont pas exploités.
+
+\begin{table}[H]\centering\small
+\caption{Effectifs et longueurs en mots des partitions officielles.}
+\begin{tabularx}{\linewidth}{@{}lrrrrrr@{}}\toprule
+Split & Total & Négatifs & Positifs & Moy. mots & Médiane & P95 \\\midrule
+Train & 67\,349 & 29\,780 & 37\,569 & 9,41 & 7 & 26,00 \\
+Validation & 872 & 428 & 444 & 19,55 & 19 & 34,45 \\\bottomrule
+\end{tabularx}
+\end{table}
+
+Les longueurs diffèrent entre le train, riche en fragments, et la validation. Aucun texte entier identique après normalisation n'a été détecté entre ces deux splits ; cela n'exclut pas des dépendances entre fragments ou critiques apparentées. Les deux approches sont évaluées sur les mêmes 872 identifiants, textes et labels, dont l'identité a été contrôlée depuis les CSV.
+
+La validation est observée pendant l'entraînement BERT : elle ne constitue donc pas un test final indépendant. Aucun choix opportuniste d'hyperparamètres ni sélection de la meilleure époque sur cette validation n'intervient dans le protocole principal.
+
+\section{Baseline TF-IDF et régression logistique}
+TF-IDF représente chaque texte par des poids lexicaux, valorisant un terme dans son document et pondérant sa fréquence par sa rareté dans le corpus d'apprentissage. Les unigrammes et bigrammes conservent des voisinages locaux, sans produire de représentation contextuelle de chaque occurrence comme BERT. Une régression logistique régularisée apprend ensuite la séparation des sentiments \parencite{pedregosa2011}.
+
+Le vocabulaire, les IDF et le classifieur ont été ajustés exclusivement sur le train officiel. Le résultat initial (commit Git \texttt{ecb4c82}) reste la référence de l'expérience principale.
+
+\begin{table}[H]\centering\small
+\caption{Hyperparamètres réellement utilisés pour TF-IDF et régression logistique.}
+\begin{tabularx}{\linewidth}{@{}p{3.5cm}X@{}}\toprule
+Composant & Configuration \\\midrule
+TF-IDF & \texttt{ngram\_range=(1,2)}, \texttt{min\_df=2}, \texttt{max\_df=1.0}, \texttt{max\_features=100000} \\
+Pondération & Minuscules, aucun stopword, \texttt{sublinear\_tf=True}, \texttt{use\_idf=True}, \texttt{smooth\_idf=True}, norme L2 \\
+Régression logistique & \texttt{C=1.0}, pénalité L2, \texttt{solver=lbfgs}, \texttt{max\_iter=1000}, \texttt{tol=1e-4}, \texttt{class\_weight=None}, seed 42 \\
+Dimensions apprises & 74\,055 caractéristiques \\\bottomrule
+\end{tabularx}
+\end{table}
+
+L'apprentissage CPU enregistré dure 6,43 secondes. Ce temps couvre l'ajustement, mais ne forme pas un benchmark matériel équitable avec l'expérience BERT sur GPU, qui inclut aussi des validations et sauvegardes.
+
+\section{BERT-base et fine-tuning supervisé}
+Le modèle est \texttt{bert-base-uncased}, le BERT-base original d'environ 110 millions de paramètres \parencite{devlin2019,bertcard}. Le notebook compte précisément \textbf{109\,483\,778 paramètres entraînables}, tête binaire comprise. \texttt{distilbert-base-uncased} était proposé dans le cours comme alternative facultative pour un CPU limité : \textbf{il n'a pas été utilisé dans ce projet}.
+
+WordPiece décompose les mots en sous-unités. Le tokenizer ajoute \texttt{[CLS]} en début et \texttt{[SEP]} en fin de séquence. Le padding égalise les longueurs dans un batch, tandis que l'\emph{attention mask} signale les positions actives. La longueur maximale 64 est fixée d'après les textes du train ; une troncature peut supprimer du contexte.
+
+Le préentraînement \emph{Masked Language Modeling} (MLM) apprend à prédire des tokens masqués et fournit des représentations contextuelles. Pour la classification SST-2, la représentation \texttt{[CLS]} alimente le pooler puis la tête binaire. Le fine-tuning supervisé ajuste l'encodeur et la tête sur les labels. Cela n'identifie pas causalement le mécanisme interne expliquant chaque gain ou erreur.
+
+\begin{table}[H]\centering\small
+\caption{Configuration du fine-tuning BERT principal réellement exécuté.}
+\begin{tabularx}{\linewidth}{@{}p{3.1cm}X@{}}\toprule
+Paramètre & Valeur \\\midrule
+Modèle & \texttt{bert-base-uncased}, nouvelle tête binaire initialisée après seed 42 \\
+Entraînement & 2 époques ; LR \(2\times10^{-5}\) ; seed/data\_seed = 42 ; 8\,420 étapes \\
+Entrées & \texttt{max\_length=64} ; padding dynamique ; batch train/validation 16/32 ; accumulation 1 \\
+Optimisation & AdamW ; weight decay 0 ; scheduler linéaire sans warm-up ; clipping à 1 \\
+Matériel & Google Colab, Tesla T4, FP16 \\
+Versions enregistrées & Python 3.13.16 ; PyTorch 2.14.1+cu130 ; Transformers 4.57.6 ; Accelerate 1.15.0 \\\bottomrule
+\end{tabularx}
+\end{table}
+
+Le modèle final de l'époque 2 est évalué sans sélection de la meilleure époque. La durée enregistrée est de 789,70 secondes, validations et sauvegardes comprises. Le smoke test antérieur de deux étapes sur 16 exemples est exclu de toutes les comparaisons.
+
+\section{Performances sur la validation officielle}
+Les métriques ont été recalculées depuis les CSV et comparées aux exports JSON. La précision, le rappel et le F1 concernent la classe positive 1. Les écarts exprimés en points de pourcentage sont calculés avant arrondi.
+
+\begin{table}[H]\centering\small
+\caption{Comparaison principale des modèles sur les mêmes 872 exemples.}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}\toprule
+Mesure & TF-IDF + LR & BERT & Écart BERT$-$TF-IDF \\\midrule
+Accuracy & 80,50\,\% & 92,55\,\% & +12,04 pp \\
+Précision positive & 78,31\,\% & 92,02\,\% & +13,71 pp \\
+Rappel positif & 85,36\,\% & 93,47\,\% & +8,11 pp \\
+F1 positif & 81,68\,\% & 92,74\,\% & +11,06 pp \\
+Erreurs & 170 & 65 & $-$105 \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\legende{figures/performance_comparison.png}{Accuracy, précision, rappel et F1 sur la validation officielle ; écarts avant arrondi.}
+\legende{figures/confusion_matrices.png}{Matrices de confusion des deux modèles, lignes = vrais labels, colonnes = prédictions (négatif puis positif).}
+
+TF-IDF produit la matrice \(\left[\begin{smallmatrix}323&105\\65&379\end{smallmatrix}\right]\), contre \(\left[\begin{smallmatrix}392&36\\29&415\end{smallmatrix}\right]\) pour BERT. Les faux positifs passent de 105 à 36 et les faux négatifs de 65 à 29. BERT classe correctement 807 exemples contre 702 pour TF-IDF : \textbf{105 décisions correctes supplémentaires}, soit une réduction relative des erreurs de \textbf{61,76\,\%} sur ce split.
+
+\section{Comparaison appariée et test exact de McNemar}
+La fusion par identifiant \texttt{idx} vérifie l'unicité des exemples, l'identité des phrases et les mêmes labels. Cette comparaison appariée distingue les corrections de BERT et les cas où la baseline est meilleure.
+
+\begin{table}[H]\centering\small
+\caption{Situation appariée des 872 exemples de validation.}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}\toprule
+Situation & Effectif & Part \\\midrule
+Les deux réussissent & 671 & 76,95\,\% \\
+Les deux échouent & 34 & 3,90\,\% \\
+BERT seul réussit & 136 & 15,60\,\% \\
+TF-IDF seul réussit & 31 & 3,56\,\% \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\legende{figures/paired_outcomes.png}{BERT corrige 136 erreurs de TF-IDF et introduit 31 erreurs sur des cas réussis par la baseline.}
+
+Le \textbf{test exact bilatéral de McNemar} donne \(p\approx6{,}883\times10^{-17}\) pour les 167 paires discordantes (136 contre 31). Il correspond à un test binomial exact de paramètre 0,5 et examine la symétrie des taux d'erreur appariés, non directement le F1. L'asymétrie observée est nette sur cette validation, mais ne démontre pas de mécanisme causal ni la robustesse entre seeds. L'indépendance des exemples peut être limitée par les fragments provenant de critiques apparentées.
+
+\section{Analyse qualitative de dix erreurs réelles}
+Les dix exemples ci-dessous figurent parmi les 65 erreurs du BERT final. Cinq sont réussis par TF-IDF et cinq sont des erreurs communes. La sélection est illustrative, non aléatoire. Les catégories se recouvrent et suggèrent des difficultés linguistiques ; \textbf{elles ne constituent pas des explications causales démontrées}. La confiance est la probabilité de la classe prédite, pas une garantie de correction.
+
+\subsection{Négations, portée et expressions idiomatiques}
+\erroritem{411}{Négations et opposition}{i do n't mind having my heartstrings pulled , but do n't treat me like a fool .}{0}{1}{TF-IDF : 0 ; confiance BERT : 98,07\,\%. La concession initiale est suivie d'un reproche introduit par \enquote{but} : les portées respectives constituent une difficulté plausible.}
+\erroritem{724}{Négation idiomatique}{it 's everything you do n't go to the movies for .}{0}{1}{TF-IDF : 0 ; confiance BERT : 99,96\,\%. La négation renverse une formule possiblement élogieuse : le film correspond ici à ce que l'on ne recherche pas au cinéma.}
+\erroritem{770}{Absence d'une réaction positive}{i do n't think i laughed out loud once .}{0}{1}{TF-IDF : 0 ; confiance BERT : 70,74\,\%. La phrase exprime l'absence de rire, négative malgré la forme indirecte.}
+\erroritem{172}{Idiome enthousiaste sous négation}{it seems like i have been waiting my whole life for this movie and now i ca n't wait for the sequel .}{1}{0}{TF-IDF : 0 ; confiance BERT : 58,36\,\%. \enquote{can't wait for the sequel} exprime une impatience positive bien que la tournure contienne une négation.}
+\erroritem{728}{Litote / négation d'un jugement négatif}{but taken as a stylish and energetic one-shot , the queen of the damned can not be said to suck .}{1}{0}{TF-IDF : 0 ; confiance BERT : 78,21\,\%. \enquote{cannot be said to suck} atténue ou inverse une critique ; \enquote{stylish and energetic} apporte une appréciation positive.}
+
+\subsection{Concessions et opinions mixtes}
+\erroritem{205}{Éloge familier / opinion mixte}{falls neatly into the category of good stupid fun .}{1}{0}{TF-IDF : 1 ; confiance BERT : 85,23\,\%. \enquote{good stupid fun} associe plaisir et adjectif péjoratif : une difficulté de composition du jugement est plausible.}
+\erroritem{93}{Valorisation concessive}{if steven soderbergh 's ` solaris ' is a failure it is a glorious failure .}{1}{0}{TF-IDF : 0 ; confiance BERT : 85,33\,\%. \enquote{glorious failure} valorise paradoxalement l'échec ; l'ambivalence demeure sans contexte supplémentaire.}
+
+\subsection{Ambiguïté lexicale et humour}
+\erroritem{112}{Ambiguïté lexicale / humour}{hilariously inept and ridiculous .}{1}{0}{TF-IDF : 0 ; confiance BERT : 99,73\,\%. \enquote{hilariously} peut signaler le plaisir comique tandis que \enquote{inept and ridiculous} peut porter une critique. Ni l'ironie ni une annotation erronée ne sont établies.}
+
+\subsection{Ironie ou sarcasme possibles}
+\erroritem{580}{Comparaison défavorable / sarcasme possible}{it takes a certain kind of horror movie to qualify as ` worse than expected , ' but ghost ship somehow manages to do exactly that .}{0}{1}{TF-IDF : 0 ; confiance BERT : 98,39\,\%. \enquote{worse than expected} est négatif malgré la formulation d'une réussite ironique.}
+\erroritem{183}{Éloge conditionnel / ironie possible}{the lower your expectations , the more you 'll enjoy it .}{0}{1}{TF-IDF : 1 ; confiance BERT : 99,95\,\%. Le plaisir est conditionné à de faibles attentes et peut signifier un jugement défavorable ; l'ironie reste hypothétique.}
+
+\section{Évolution de l'entraînement principal et confiance}
+\begin{table}[H]\centering\small
+\caption{Validation BERT par époque et dernières fenêtres de training loss.}
+\begin{tabularx}{\linewidth}{@{}rrrrrr@{}}\toprule
+Époque & Étape val. & Loss train fenêtre & Étape log & Loss val. & Accuracy / F1 \\\midrule
+1 & 4\,210 & 0,160300 & 4\,200 & 0,253271 & 91,8578 / 92,0670\,\% \\
+2 & 8\,420 & 0,096000 & 8\,400 & 0,291790 & 92,5459 / 92,7374\,\% \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\legende{figures/training_curves.png}{Training loss par fenêtres de logs, validation loss, accuracy et F1 aux deux validations.}
+
+Les pertes train \(0{,}160300\) et \(0{,}096000\) sont des \textbf{fenêtres de journalisation}, pas des moyennes par époque. Le résumé Trainer fournit une autre mesure : train\_loss agrégée de 0,167511. Les fenêtres diminuent, alors que la validation loss augmente de 0,253271 à 0,291790 ; l'accuracy et le F1 progressent néanmoins. Une décision plus souvent correcte peut coexister avec des erreurs plus confiantes : l'accuracy dépend de l'argmax, la log-loss pénalise une faible probabilité assignée à la vraie classe. Deux validations ne prouvent pas, à elles seules, un surapprentissage.
+
+\legende{figures/confidence_distribution.png}{Confiance finale et contributions à la log-loss sur la validation officielle.}
+
+Parmi les 65 erreurs finales, 48 atteignent une confiance d'au moins 90\,\%, dont 20 dépassent 99\,\%. La log-loss reconstruite en float64 depuis les logits vaut 0,291784328 contre 0,291790426 pour Trainer : l'écart d'environ \(6{,}10\times10^{-6}\) demeure documenté sans correction arbitraire. Les probabilités individuelles de l'époque 1 ne sont pas disponibles ; la cause exacte de cette augmentation ne peut pas être isolée.
+
+\section{Étude complémentaire : validation croisée groupée}
+Cette étude facultative utilise exclusivement les 67\,349 exemples du \textbf{train officiel}. Les 872 exemples de validation officielle n'y participent pas. Les scores internes ne se substituent donc pas à l'évaluation principale et ne sont pas directement comparables avec elle.
+
+Les groupes sont les empreintes SHA-256 des textes normalisés par la méthode déterministe suivante :
+\begin{center}\texttt{\small " ".join(sentence.lower().split())}\end{center}
+La validation croisée emploie \texttt{StratifiedGroupKFold}, avec \texttt{n\_splits=3}, \texttt{shuffle=True} et \texttt{random\_state=42}, dans scikit-learn 1.7.2 \parencite{sgkfdoc}. Les mêmes folds servent aux deux méthodes ; aucun groupe ni texte normalisé n'apparaît à la fois en train et validation du même fold. Chaque exemple figure exactement une fois en validation par époque.
+
+Cinq groupes portant des labels contradictoires (dix lignes) sont conservés : \enquote{laughably}, \enquote{excruciatingly}, \enquote{sleeper}, \enquote{sillier} et \enquote{the only reason}.
+
+\begin{table}[H]\centering\small
+\caption{Partitions internes de validation croisée à trois folds.}
+\begin{tabularx}{\linewidth}{@{}rrrrl@{}}\toprule
+Fold & Train & Validation & Négatifs / Positifs val. & Groupes communs \\\midrule
+1 & 44\,925 & 22\,424 & 9\,841 / 12\,583 & 0 \\
+2 & 44\,874 & 22\,475 & 9\,983 / 12\,492 & 0 \\
+3 & 44\,899 & 22\,450 & 9\,956 / 12\,494 & 0 \\\bottomrule
+\end{tabularx}
+\end{table}
+
+TF-IDF est réajusté indépendamment sur chaque train interne avec les paramètres principaux. Chaque BERT recharge les poids préentraînés originaux puis suit quatre époques (seed 42, LR \(2\times10^{-5}\), longueur 64, batch 16/32, T4, FP16). Le scheduler planifié sur quatre époques suit une trajectoire différente de celui du modèle principal à deux époques, y compris pendant les premières époques.
+
+\begin{table}[H]\centering\small
+\caption{Performances moyennes et écarts-types entre trois folds (\texttt{ddof=1}).}
+\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}\toprule
+Modèle / époque & Accuracy (\%) & F1 positif (\%) & Loss train* & Loss val. \\\midrule
+TF-IDF & $90{,}0249\pm0{,}2698$ & $91{,}2196\pm0{,}2075$ & --- & --- \\
+BERT époque 1 & $94{,}2850\pm0{,}0134$ & $94{,}9055\pm0{,}0141$ & 0,239639 & 0,172468 \\
+BERT époque 2 & $94{,}8135\pm0{,}1300$ & $95{,}3428\pm0{,}1056$ & 0,129904 & 0,208169 \\
+BERT époque 3 & $94{,}8017\pm0{,}0842$ & $95{,}3256\pm0{,}0900$ & 0,079152 & 0,235173 \\
+BERT époque 4 & $94{,}8329\pm0{,}0501$ & $95{,}3782\pm0{,}0533$ & 0,048171 & 0,287535 \\\bottomrule
+\end{tabularx}\par\smallskip\footnotesize * Moyenne en ligne enregistrée, non intégralement reconstructible depuis les logs espacés.
+\end{table}
+
+\legende{figures/cv_accuracy_f1.png}{Folds individuels et moyenne $\pm$ écart-type en accuracy et F1 ; axes verticaux resserrés.}
+
+La moyenne simple des trois folds et le score global sur les prédictions hors-fold (OOF) restent des quantités distinctes, surtout pour le F1 et l'ECE. Les folds ont des trains recouvrants : leurs écarts-types ne représentent ni trois seeds indépendantes ni une incertitude exhaustive. Entre époques 2 et 4, le gain moyen d'accuracy est de 0,0194 point et celui de F1 de 0,0353 point, soit \textbf{13 bonnes décisions nettes supplémentaires} sur l'ensemble des 67\,349 exemples. Aucun test confirmatoire préspécifié ne démontre de gain significatif après l'époque 2.
+
+\legende{figures/cv_calibration.png}{Moyenne $\pm$ écart-type de la log-loss, du Brier score et de l'ECE à dix intervalles.}
+
+La log-loss moyenne passe de 0,172467 à 0,287519 et l'ECE de 0,025674 à 0,046715. Le Brier score s'améliore légèrement à l'époque 2, puis se dégrade. La confiance globale OOF progresse de 96,85\,\% à 99,50\,\%, tandis que la proportion d'erreurs avec confiance d'au moins 90\,\% passe de 52,92\,\% à 87,67\,\%. La perte d'entraînement en ligne diminue et la validation loss augmente dans les trois folds.
+
+Ces observations suggèrent un \textbf{risque de surajustement probabiliste}, sans établir une cause interne précise ou une généralisation à d'autres corpus. Les moyennes train en ligne ne sont pas reconstituables intégralement depuis les logs espacés de 100 étapes. Les contrôles font apparaître un écart maximal de \(2{,}113\times10^{-5}\) entre Trainer et logits et environ \(1{,}554\times10^{-15}\) entre les calculs de log-loss par probabilités et logits.
+
+L'étude totalise 538\,792 présentations d'exemples et 269\,396 prédictions BERT. Les temps finaux additionnés représentent environ 3\,591,60 secondes sur T4, hors téléchargements, interruptions et calcul perdu. Le rapport complémentaire détaillé \path{report/cross_validation_analysis.md} décrit les évaluations, les prédictions OOF et les contrôles de provenance.
+
+\section{Réplication indépendante du BERT full}
+Le run \path{sst2-bert-full-replication-seed42-v2} est un nouvel apprentissage ; il ne reconstitue pas les poids historiques absents.
+Il reprend \texttt{bert-base-uncased} à la révision préentraînée historique, les mêmes splits officiels, deux époques,
+LR \(2\times10^{-5}\), seed 42, longueur 64, batchs 16/32, accumulation 1, AdamW, scheduler linéaire sans warm-up
+et weight decay nul. Les 109\,483\,778 paramètres sont entraînables. Le modèle de fin d'époque 2 est imposé,
+sans sélection de meilleure époque selon la validation. Les manifestes et l'état Trainer attestent 8\,420 étapes.
+
+L'accuracy est de 92,32\,\%, le F1 positif de 92,53\,\% et le nombre d'erreurs de 67.
+Cela représente deux erreurs de plus et 0,23 point d'accuracy de moins que le full historique.
+La proximité des scores ne garantit pas une reproduction bit à bit : les runs sont indépendants et leurs environnements diffèrent.
+La réplication enregistre Python 3.13.16, PyTorch 2.15.0, CUDA 13.2, Transformers 4.57.6,
+Accelerate 1.15.0 et Datasets 4.8.5, sur Tesla T4 en FP16. La configuration et les sorties historiques restent inchangées.
+
+\section{Bonus : Frozen BERT réellement exécuté}
+Le run \path{sst2-bert-frozen-headlr1e-3-seed42-v1} recharge le même BERT-base initial.
+Les empreintes initiales de l'encodeur et de la tête sont identiques à celles du nouveau full.
+Tous les paramètres de \texttt{model.bert}, pooler inclus, sont gelés ; seuls les poids et biais de la tête binaire,
+soit \textbf{1\,538 paramètres}, sont entraînables. Le LR de tête \(10^{-3}\) est fixé avant évaluation,
+avec deux époques et les mêmes données, tokenisation, batchs et seed.
+
+\textbf{Configuration authentique :} le dropout de l'encodeur frozen était \textbf{actif pendant l'apprentissage}.
+Le gel des poids par \texttt{requires\_grad=False} ne désactive pas le dropout.
+La correction préparatoire ultérieure forçant l'encodeur en \texttt{eval()} n'a pas été exécutée pour ces résultats.
+Les empreintes de l'encodeur avant/après sont identiques, tandis que celles de la tête changent, selon le manifeste.
+Les poids n'ont pas été téléchargés pour la présente vérification ; ces empreintes et le rechargement sont attestés par les exports et sorties Colab.
+
+Le frozen atteint 80,39\,\% d'accuracy, 81,51\,\% de F1 et 171 erreurs.
+Il est proche de TF-IDF sur cet échantillon, avec une erreur de plus ; cette observation unique ne démontre aucune équivalence générale.
+Les durées murales incluant l'export enregistrées sont d'environ 823,6 secondes pour full et 209,9 pour frozen.
+Elles comprennent évaluations et écritures et ne constituent pas un benchmark matériel isolé.
+
+\section{Comparaison des quatre configurations}
+Les métriques binaires utilisent la classe positive 1. Les valeurs sont recalculées depuis les CSV alignés par \texttt{idx},
+avec identité des textes et labels. Les sources historiques sont séparées des nouvelles expériences.
+\begin{table}[H]\centering\small
+\caption{Validation officielle SST-2 : quatre configurations distinctes, dernière époque pour les BERT.}
+\begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}\toprule
+Configuration & Acc. (\%) & F1 (\%) & Erreurs & Param. entraînables & Ép.\\\midrule
+TF-IDF historique & 80,50 & 81,68 & 170 & --- & --- \\
+Full historique & 92,55 & 92,74 & 65 & 109\,483\,778 & 2 \\
+Full reproduit & 92,32 & 92,53 & 67 & 109\,483\,778 & 2 \\
+Frozen BERT & 80,39 & 81,51 & 171 & 1\,538 & 2 \\
+\bottomrule\end{tabularx}
+\end{table}
+Le nombre de coefficients du TF-IDF historique n'était pas exporté : il n'est pas inventé.
+La provenance du principal est \path{sst2-bert-seed42-v1} ; la baseline demeure celle du commit \texttt{ecb4c82}.
+Les nouveaux identifiants figurent dans les deux sections précédentes et dans leurs manifestes.
+
+\legende{figures/phase4_four_configurations.png}{Accuracy et F1 des quatre configurations, calculés depuis les exports réels.}
+\legende{figures/phase4_confusion_matrices.png}{Matrices de confusion du full reproduit et du frozen ; lignes : labels réels, colonnes : prédictions.}
+
+L'écart full reproduit--frozen vaut \textbf{11,93 points d'accuracy} et 11,02 points de F1, soit 104 erreurs de moins sur 872 exemples.
+L'adaptation supervisée complète est associée à un meilleur score dans cette comparaison ; les LR différents
+empêchent toutefois d'attribuer tout l'écart exclusivement au gel de l'encodeur. Une seule seed est étudiée.
+
+\subsection{Entraînement et confiance des nouveaux runs}
+\begin{table}[H]\centering\small
+\caption{Mesures de validation en fin de chaque époque des nouveaux runs ; aucune sélection de meilleure époque.}
+\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}\toprule
+Run & Époque & Loss val. & Accuracy (\%) & F1 (\%)\\\midrule
+full & 1 & 0,277378 & 92,20 & 92,31 \\
+full & 2 & 0,296177 & 92,32 & 92,53 \\
+frozen & 1 & 0,434480 & 80,85 & 79,61 \\
+frozen & 2 & 0,427828 & 80,39 & 81,51 \\
+\bottomrule\end{tabularx}\end{table}
+\legende{figures/phase4_training.png}{Fenêtres de training loss et métriques de validation ; les logs train ne sont pas des moyennes d'époque.}
+Pour le full reproduit, accuracy et F1 progressent légèrement entre les deux époques tandis que la validation loss augmente.
+Parmi ses 67 erreurs finales, 48 ont une confiance d'au moins 90\,\%, dont 20 d'au moins 99\,\%.
+Cela invite à examiner les erreurs confiantes, sans conclure au surapprentissage sur la seule hausse de loss.
+Pour frozen, l'accuracy diminue légèrement entre les deux époques mais le F1 augmente ; l'époque 2 demeure celle du protocole.
+Les log-loss finales reconstruites depuis les CSV valent 0,296153 pour full et 0,427786 pour frozen.
+Elles diffèrent légèrement des évaluations Trainer de fin d'époque (environ \(2{,}90\times10^{-5}\) et
+\(4{,}09\times10^{-5}\), respectivement) : les deux chemins numériques sont conservés sans correction artificielle.
+
+\section{Cinq phrases personnelles réellement testées}
+La démonstration provient uniquement du full reproduit, avec les poids dont l'empreinte SHA-256 déclarée commence par
+\texttt{be012374f1c4fd95}. Le checkpoint historique n'a pas été retrouvé : les cellules historiques 70--71 restent préparées,
+mais l'exigence qualitative est désormais démontrée par les cinq inférences authentiques du nouveau run.
+Les annotations humaines sont des interprétations illustratives, pas des labels officiels ; aucune accuracy de généralisation
+n'est calculée sur cinq phrases. Aucune nouvelle prédiction TF-IDF ou frozen n'est attribuée à ces exemples.
+
+\begin{table}[H]\centering\small
+\caption{Prédictions personnelles réelles du full reproduit ; probabilités finales exportées.}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}\toprule
+Catégorie & Prédiction & Confiance (\%)\\\midrule
+Positif explicite & positif & 99,9714 \\
+Négatif explicite & négatif & 99,9392 \\
+Opinion mixte & positif & 99,9292 \\
+Négation indirecte & négatif & 99,2592 \\
+Ironie possible & positif & 99,4931 \\
+\bottomrule\end{tabularx}\end{table}
+\subsection*{Positif explicite}
+\emph{\enquote{This film won me over with its warm characters and beautifully paced ending.}}
+
+Lecture humaine préalable : positif attendu. Le jugement favorable est cohérent avec l'interprétation humaine préalable.
+
+\subsection*{Négatif explicite}
+\emph{\enquote{I found the story tedious, the acting wooden, and the ending deeply unsatisfying.}}
+
+Lecture humaine préalable : négatif attendu. Le jugement défavorable est cohérent avec l'interprétation humaine préalable.
+
+\subsection*{Opinion mixte}
+\emph{\enquote{The performances are excellent, although the uneven story left me frustrated.}}
+
+Lecture humaine préalable : mixte, tendance négative possible. La prédiction positive très confiante contraste avec la lecture mixte, plutôt négative. Une pondération différente des propositions est une hypothèse, pas une cause démontrée.
+
+\subsection*{Négation indirecte}
+\emph{\enquote{I would not say this film is a waste of time.}}
+
+Lecture humaine préalable : négation indirecte, tendance positive possible. La prédiction négative contraste avec la lecture positive possible. La portée de la négation indirecte est une piste interprétative ; les mécanismes internes ne sont pas observés.
+
+\subsection*{Ironie possible}
+\emph{\enquote{Wonderful, another predictable twist that I could see coming from the opening scene.}}
+
+Lecture humaine préalable : ironie possible, tendance négative attendue. La prédiction positive contraste avec l'interprétation sarcastique négative attendue. Cette lecture de l'ironie est humaine et ne constitue pas un label officiel.
+
+\section{Discussion et limites méthodologiques}
+\begin{itemize}[leftmargin=*]
+\item La validation officielle a été observée pendant l'apprentissage et n'est pas un nouveau test indépendant ; la dernière époque est fixée, sans recherche d'hyperparamètres sur ces 872 exemples.
+\item Les LR full/frozen diffèrent. Le frozen exécuté conserve le dropout de l'encodeur actif au train ; la variante préparatoire eval n'a pas été exécutée.
+\item Une seed et deux runs full indépendants ne permettent pas d'estimer une distribution de reproductibilité ou de prouver le rôle causal d'un mécanisme interne.
+\item Les scores CV concernent des validations internes du train, avec un scheduler sur quatre époques ; ils ne se comparent pas directement aux scores officiels à deux époques.
+\item Les hypothèses linguistiques sur dix erreurs et cinq phrases sont illustratives. Ni une erreur ni une probabilité élevée ne démontre une cause interne ou une calibration satisfaisante.
+\item La finalisation relit uniquement les exports et leurs empreintes : aucun entraînement ni nouvelle inférence n'a été effectué. Les poids restent sur Drive, hors du dépôt et du paquet de soumission.
+\end{itemize}
+
+\section{Conclusion générale --- sept lignes}
+\begin{quote}\small
+TF-IDF atteint 80,50\,\% d'accuracy, contre 92,55\,\% pour le full historique.\\
+Le full reproduit atteint 92,32\,\%, et le frozen 80,39\,\%.\\
+Le MLM fournit des représentations contextuelles initiales à BERT.\\
+La représentation de \texttt{[CLS]} alimente le pooler et la tête binaire.\\
+Le fine-tuning supervisé adapte l'encodeur et la tête aux labels.\\
+Les cinq phrases illustrent des limites de nuance, négation et ironie.\\
+LR différents, une seed et validation observée limitent les conclusions.
+\end{quote}
+
+\section{Bibliographie et reproductibilité}
+\nocite{sgkfdoc,scipydoc,transformersdoc}
+\printbibliography[heading=none]
+
+Les trois notebooks définitifs sont \path{bert_vs_tfidf_sst2.ipynb}, \path{experiments_cross_validation.ipynb}
+et \path{bonus_frozen_bert.ipynb}. Les exports vérifiés sont dans \path{results/phase4/}, avec les références historiques inchangées.
+Les 28 fichiers légers des nouveaux runs ont été téléchargés en accès anonyme au dossier Drive fourni et contrôlés par SHA-256.
+Les poids n'ont été ni téléchargés ni chargés localement pendant cette consolidation ; leurs empreintes sont celles déclarées par les manifestes Colab.
+
+Le dépôt est \url{https://github.com/gueri-jpg/nlp-bert-vs-tfidf-sst2}.
+Les résultats principaux et le complément CV étaient publiés au commit \texttt{f8127ca} ; la présente consolidation
+reste locale jusqu'à autorisation de commit/push. Le support du module 7, diapositives 28 à 30, fournit le cadre pédagogique.
+
+Lire les sorties enregistrées sans exécuter les cellules ne nécessite aucun GPU. Les scripts
+\path{scripts/report_phase4.py --check} et \path{scripts/report_cross_validation.py --check} vérifient les exports sur CPU.
+De nouvelles inférences nécessiteraient les vrais poids ; les CSV, JSON et le ZIP léger ne les remplacent pas.
+Les checkpoints et modèles volumineux sont conservés sur Drive, avec accès de téléchargement des poids non testé dans cette finalisation.
+\end{document}

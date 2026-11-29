@@ -1,0 +1,6 @@
+{
+  "run_id": "sst2-bert-frozen-headlr1e-3-seed42-v1",
+  "n_examples": 872,
+  "csv_recomputed": true,
+  "predictions_sha256": "ab24b67adb9bcb23b2e9a619ab1c9caac8400fd69231aa87239dacef31e0c86f"
+}

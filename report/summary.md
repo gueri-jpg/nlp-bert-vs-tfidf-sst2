@@ -133,3 +133,107 @@ Ce seul run sur une validation ne démontre ni l'effet causal d'un mécanisme in
 Sources primaires : [métriques TF-IDF](../results/tfidf_metrics.json), [prédictions TF-IDF](../results/tfidf_predictions.csv), [métriques BERT](../results/phase3/bert_metrics.json), [prédictions BERT](../results/phase3/bert_predictions.csv), [historique](../results/phase3/bert_training_history.csv), [erreurs](../results/phase3/bert_errors.csv). L'[audit préalable](audit_phase3_bert_tfidf.md) a guidé la revue, mais les chiffres ont été recalculés à partir des CSV et JSON.
 
 Les six fichiers BERT étaient fournis dans phase3_results.zip ; les copies décompressées sont identiques octet pour octet à cette archive, conservée intacte. Les métriques, matrices, effectifs, probabilités et erreurs sont contrôlés avant génération. La section 4 du notebook a été actualisée pour indiquer l'expérience complète effectuée. Seules les cellules de reporting de section 5 ont été exécutées dans cette phase ; aucune inférence ni aucun entraînement supplémentaire.
+
+
+---
+
+# Complément final : réplication full, Frozen BERT et cinq phrases personnelles
+
+## 10. Réplication indépendante et Frozen BERT
+
+Les 28 exports légers ont été réellement récupérés depuis le dossier Drive fourni et vérifiés par SHA-256.
+Les CSV de validation sont alignés par idx, texte et label, sans modèle chargé ni nouvelle inférence.
+Les deux runs ont terminé deux époques et 8 420 étapes, sur Tesla T4 en FP16.
+Leurs poids initiaux sont identiques selon les manifestes ; le poids de l'encodeur frozen reste inchangé,
+sa tête change, tandis que l'encodeur et la tête du full changent.
+
+**Configuration exécutée : dropout encodeur frozen actif pendant l'apprentissage.**
+La variante préparatoire forçant eval n'a pas été exécutée. Full : LR 2e-5 ; tête frozen : LR 1e-3.
+Leurs écarts ne sont pas attribuables exclusivement au gel. La dernière époque est imposée, sans sélection de meilleure époque.
+
+## 11. Tableau des quatre configurations
+
+| Configuration | Accuracy | Précision | Rappel | F1 positif | Erreurs | Paramètres entraînables | Époques |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| TF-IDF historique | 80,50 % | 78,31 % | 85,36 % | 81,68 % | 170 | non exporté | — |
+| BERT full historique | 92,55 % | 92,02 % | 93,47 % | 92,74 % | 65 | 109483778 | 2 |
+| BERT full reproduit | 92,32 % | 91,61 % | 93,47 % | 92,53 % | 67 | 109483778 | 2 |
+| Frozen BERT | 80,39 % | 78,38 % | 84,91 % | 81,51 % | 171 | 1538 | 2 |
+
+![Quatre configurations](figures/phase4/four_configurations.png)
+
+![Matrices des nouveaux runs](figures/phase4/new_runs_confusion_matrices.png)
+
+Écart full reproduit − frozen : **11,9266 points d'accuracy**, soit **104 erreurs de moins** ; **11,0171 points de F1**.
+La réplication full comporte deux erreurs de plus que le full historique (−0,2294 point d'accuracy).
+Le nombre de coefficients TF-IDF historique n'est pas disponible ; il n'est pas reconstitué par réentraînement.
+
+## 12. Époques, confiance et coût
+
+| Run | Époque | Loss val. | Accuracy | F1 |
+|---|---:|---:|---:|---:|
+| full | 1 | 0,277378 | 92,20 % | 92,31 % |
+| full | 2 | 0,296177 | 92,32 % | 92,53 % |
+| frozen | 1 | 0,434480 | 80,85 % | 79,61 % |
+| frozen | 2 | 0,427828 | 80,39 % | 81,51 % |
+
+![Suivi des nouveaux runs](figures/phase4/new_runs_training.png)
+
+Le full améliore légèrement accuracy/F1 pendant que la validation loss augmente. Parmi ses 67 erreurs,
+48 ont une confiance ≥ 90 %, dont 20 ≥ 99 %. Cela ne suffit pas seul à prouver un surapprentissage.
+Le frozen perd légèrement en accuracy entre les deux époques tandis que son F1 s'améliore ; l'époque 2 reste celle du protocole.
+Les losses train tracées sont des fenêtres de logs, non des moyennes d'époque.
+Les log-loss des CSV finaux sont 0,2961534695 et 0,4277857932 ; leurs écarts aux évaluations d'époque 2,
+environ 2,90e-5 et 4,09e-5, sont conservés sans correction arbitraire.
+Les durées murales incluant exports sont 823,6 s (full) et 209,9 s (frozen), pas un benchmark matériel isolé.
+
+## 13. Cinq phrases personnelles réellement évaluées
+
+Modèle : `sst2-bert-full-replication-seed42-v2`. Empreinte déclarée :
+`be012374f1c4fd953ed6d8f5eeeab2e7c390d6cea2d13dac0457b32add052a90`.
+Le checkpoint historique reste absent ; ces prédictions appartiennent au nouveau run.
+Les interprétations humaines ne sont pas des labels officiels. Aucun score de généralisation sur cinq phrases.
+
+| Catégorie | Phrase | Prédiction | P(négatif) | P(positif) |
+|---|---|---|---:|---:|
+| Positif explicite | This film won me over with its warm characters and beautifully paced ending. | positif | 0,0286 % | 99,9714 % |
+| Négatif explicite | I found the story tedious, the acting wooden, and the ending deeply unsatisfying. | négatif | 99,9392 % | 0,0608 % |
+| Opinion mixte | The performances are excellent, although the uneven story left me frustrated. | positif | 0,0708 % | 99,9292 % |
+| Négation indirecte | I would not say this film is a waste of time. | négatif | 99,2592 % | 0,7408 % |
+| Ironie possible | Wonderful, another predictable twist that I could see coming from the opening scene. | positif | 0,5069 % | 99,4931 % |
+
+**Positif explicite :** Le jugement favorable est cohérent avec l'interprétation humaine préalable.
+
+**Négatif explicite :** Le jugement défavorable est cohérent avec l'interprétation humaine préalable.
+
+**Opinion mixte :** La prédiction positive très confiante contraste avec la lecture mixte, plutôt négative. Une pondération différente des propositions est une hypothèse, pas une cause démontrée.
+
+**Négation indirecte :** La prédiction négative contraste avec la lecture positive possible. La portée de la négation indirecte est une piste interprétative ; les mécanismes internes ne sont pas observés.
+
+**Ironie possible :** La prédiction positive contraste avec l'interprétation sarcastique négative attendue. Cette lecture de l'ironie est humaine et ne constitue pas un label officiel.
+
+## 14. Limites
+
+Une seed, validation observée pendant le fine-tuning, aucun nouveau test indépendant, learning rates différents,
+dropout frozen réellement actif, analyses linguistiques illustratives et probabilités non garanties calibrées.
+Les scores CV à trois folds/quatre époques ne sont pas directement comparables aux validations officielles à deux époques.
+Les métadonnées et sorties Colab attestent les sauvegardes et rechargements ; les poids eux-mêmes n'ont pas été téléchargés pendant cet audit.
+
+## 15. Conclusion générale — sept lignes
+
+TF-IDF atteint 80,50 % d'accuracy, contre 92,55 % pour le full historique.\
+Le full reproduit atteint 92,32 %, et le frozen 80,39 %.\
+Le MLM fournit des représentations contextuelles initiales à BERT.\
+La représentation de [CLS] alimente le pooler et la tête binaire.\
+Le fine-tuning supervisé adapte l'encodeur et la tête aux labels.\
+Les cinq phrases illustrent des limites de nuance, négation et ironie.\
+LR différents, une seed et validation observée limitent les conclusions.
+
+## 16. Sources et reproductibilité
+
+Trois notebooks : principal historique, validation croisée, bonus exécuté.
+Les références scientifiques restent celles du rapport ECC et de sa bibliographie `sources_ecc/bibtex.bib`.
+`python scripts/report_phase4.py --check` vérifie les 28 sources légères et tous les calculs sans modèle.
+`python scripts/report_cross_validation.py --check` vérifie le complément CV sans le relancer.
+Le PDF officiel est `rapport_final_BERT_vs_TFIDF_SST2.pdf`, compilé avec la classe et les logos ECC fournis.
+Les modèles volumineux restent sur Drive ; un ZIP léger ou des CSV ne permettent pas de nouvelles inférences.

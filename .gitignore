@@ -28,6 +28,7 @@ wandb/
 *.pth
 *.ckpt
 *.safetensors
+pytorch_model*.bin
 
 # Supports de cours : conserver l'archive localement, sans la publier
 *.zip
@@ -47,3 +48,15 @@ Thumbs.db
 
 # Dossier local de soumission : copies des livrables conservés dans le dépôt.
 submission/
+
+# LaTeX : les compilations locales vont dans .cache/ ; ne pas publier les intermédiaires.
+report/sources_ecc/*.aux
+report/sources_ecc/*.bbl
+report/sources_ecc/*.bcf
+report/sources_ecc/*.blg
+report/sources_ecc/*.log
+report/sources_ecc/*.out
+report/sources_ecc/*.toc
+report/sources_ecc/*.xdv
+report/sources_ecc/*.run.xml
+report/sources_ecc/*.synctex.gz

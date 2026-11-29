@@ -1,0 +1,7 @@
+model_a,model_b,both_correct,both_wrong,only_a_correct,only_b_correct,accuracy_gap_b_minus_a_pp,mcnemar_exact_p_exploratory,bonferroni_6_pairs_p
+TF-IDF historique,BERT full historique,671,34,31,136,12.041284403669728,6.882928563681396e-17,4.129757138208838e-16
+TF-IDF historique,BERT full reproduit,672,37,30,133,11.811926605504585,1.1161765688434248e-16,6.697059413060549e-16
+TF-IDF historique,Frozen BERT,605,74,97,96,-0.11467889908256534,1.0,1.0
+BERT full historique,BERT full reproduit,800,60,7,5,-0.2293577981651418,0.7744140625,1.0
+BERT full historique,Frozen BERT,676,40,131,25,-12.155963302752292,1.5318895672120167e-18,9.1913374032721e-18
+BERT full reproduit,Frozen BERT,674,40,131,27,-11.926605504587151,1.3785937739894997e-17,8.271562643936998e-17

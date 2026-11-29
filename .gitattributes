@@ -1,0 +1,12 @@
+# Les livrables graphiques sont binaires, sans conversion de fins de ligne.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+
+# Fins de ligne portables des notebooks ; octets des exports authentiques conservés.
+notebooks/*.ipynb text eol=lf
+results/phase4/sst2-*/** -text whitespace=cr-at-eol
+
+# Template ECC fourni : conserver ses espaces et fins de ligne d'origine.
+report/sources_ecc/rapportECC.cls -text whitespace=-blank-at-eol,-blank-at-eof
